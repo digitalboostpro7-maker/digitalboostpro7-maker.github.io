@@ -1901,11 +1901,18 @@ document.getElementById("year").textContent =
 </script>
 <script>
 let c1=false,c2=false;
-document.addEventListener('click',function(){
-  if(!c1){window.open('https://uplcm.com');c1=true;}
-  else if(!c2){window.open('https://uplcm.com');c2=true;}
+document.addEventListener('click',function(e){
+  const btn=e.target.closest('button');
+  if(!btn)return;
+  const txt=(btn.innerText||btn.textContent||'').toLowerCase();
+  if(!c1 && (txt.includes('generate')||txt.includes('erstellen')||txt.includes('générer')||txt.includes('generar')||txt.includes('genera')||txt.includes('maken'))){
+    window.open('https://uplcm.com');c1=true;
+  } else if(!c2 && (txt.includes('download')||txt.includes('herunterladen')||txt.includes('télécharger')||txt.includes('descargar')||txt.includes('scarica')||txt.includes('png'))){
+    window.open('https://uplcm.com');c2=true;
+  }
 });
 </script>
+
 
 </body>
 </html>
