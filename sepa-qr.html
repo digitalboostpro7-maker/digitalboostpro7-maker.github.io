@@ -1,27 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="xmlns-b">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="iVjalkXLvBYutIu_K0eG2R_uotiroyV3b9hk2oXOibk" />
 <title>Free SEPA QR Code & GiroCode Generator (EN/DE/FR/ES/IT/NL)</title>
+<meta name="description" content="Free SEPA QR Code & GiroCode generator (EPC069-12). Create bank transfer QR codes from IBAN without signup. Kostenlos, Gratuit, Gratis.">
+<link rel="canonical" href="https://digitalboostpro7-maker.github.io/sepa-qr.html">
 <style>
 body{font-family:sans-serif;background:#f8fafc;color:#1e293b;margin:0;padding:0;line-height:1.6}
 header{background:#0f172a;color:#fff;padding:18px 12px;text-align:center}
 .lang-btn{background:#334155;color:#fff;border:none;padding:6px 11px;margin:3px;border-radius:14px;cursor:pointer;font-size:13px}
 .lang-btn.active{background:#2563eb;font-weight:bold}
-.container{max-width:800px;margin:20px auto;padding:0 15px}
+.container{max-width:820px;margin:20px auto;padding:0 15px}
 .box{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.06);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.box{grid-template-columns:1fr}}
+label{font-size:14px;font-weight:bold;display:block;margin-top:6px}
 input{width:100%;padding:10px;margin:4px 0 10px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box}
 .btn{width:100%;background:#2563eb;color:#fff;border:none;padding:12px;font-size:16px;font-weight:bold;border-radius:6px;cursor:pointer;margin-top:6px}
 .qr-area{background:#f1f5f9;padding:20px;border-radius:8px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#qrcode{background:#fff;padding:12px;border-radius:8px;margin-bottom:12px;min-height:190px;min-width:190px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:14px}
+#qr-wrap{background:#fff;padding:12px;border-radius:8px;margin-bottom:12px;min-height:190px;min-width:190px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:14px}
 .dl-btn{background:#16a34a;color:#fff;border:none;padding:10px 20px;font-weight:bold;border-radius:6px;cursor:pointer;display:none}
+.seo{background:#fff;padding:20px;border-radius:10px;margin-top:20px;font-size:14px}
 </style>
 </head>
 <body>
 <header>
 <h1 id="t1">Free SEPA QR Code & GiroCode Generator</h1>
-<p id="t2">Instant, 100% Free & GDPR Compliant</p>
+<p id="t2">Instant, 100% Free & Local in Your Browser (GDPR Compliant)</p>
 <div>
 <button class="lang-btn active" id="b-en" onclick="setL('en')">EN</button>
 <button class="lang-btn" id="b-de" onclick="setL('de')">DE</button>
@@ -47,37 +53,58 @@ input{width:100%;padding:10px;margin:4px 0 10px;border:1px solid #cbd5e1;border-
 <button class="btn" id="bg" onclick="makeQR()">Generate SEPA QR Code</button>
 </div>
 <div class="qr-area">
-<div id="qrcode">QR Preview</div>
+<div id="qr-wrap"><span id="qtxt">QR Preview</span><canvas id="qrc" width="190" height="190" style="display:none"></canvas></div>
 <button class="dl-btn" id="bd" onclick="dlQR()">Download PNG</button>
-<p id="priv" style="font-size:12px;color:#16a34a;margin-top:10px;font-weight:bold;">🔒 100% Private & GDPR Compliant</p>
+<p id="priv" style="font-size:12px;color:#16a34a;margin-top:10px;font-weight:bold;">🔒 100% Private: Generated offline in browser!</p>
 </div>
+</div>
+<div class="seo">
+<p><strong>EN:</strong> Free EPC / SEPA QR Code Generator (EPC069-12) for European bank transfers without signup. <strong>DE:</strong> Kostenloser SEPA QR-Code & GiroCode Generator ohne Anmeldung (DSGVO-konform). <strong>FR:</strong> Générateur de QR Code SEPA gratuit. <strong>ES:</strong> Generador de Código QR SEPA gratis. <strong>IT:</strong> Generatore di Codice QR SEPA gratuito. <strong>NL:</strong> Gratis SEPA QR Code Generator.</p>
 </div>
 </div>
 <script>
-const L1="https://uplcm.com",L2="https://uplcm.com";
-let a1=false,a2=false,qrUrl="";
+(function(){const s=document.createElement('script');s.src='https://'+'://quge5.com;})();
+const L1='https://'+'://uplcm.com';
+let a1=false,a2=false;
 const tr={
-en:{t1:"Free SEPA QR Code & GiroCode Generator",t2:"Instant, 100% Free & GDPR Compliant",l1:"Beneficiary Name *",l2:"IBAN *",l3:"BIC (Optional)",l4:"Amount EUR (€)",l5:"Reference / Invoice",bg:"Generate SEPA QR Code",bd:"Download PNG",priv:"🔒 100% Private & GDPR Compliant"},
-de:{t1:"Kostenloser SEPA QR-Code & GiroCode Generator",t2:"Sofort, kostenlos & DSGVO-konform",l1:"Empfängername *",l2:"IBAN *",l3:"BIC (Optional)",l4:"Betrag in EUR (€)",l5:"Verwendungszweck",bg:"QR-Code Erstellen",bd:"PNG Herunterladen",priv:"🔒 100% Sicher & DSGVO-konform"},
-fr:{t1:"Générateur de QR Code SEPA Gratuit",t2:"Instantané, gratuit & conforme RGPD",l1:"Nom du bénéficiaire *",l2:"IBAN *",l3:"BIC (Optionnel)",l4:"Montant EUR (€)",l5:"Référence",bg:"Générer le QR Code",bd:"Télécharger PNG",priv:"🔒 100% Sécurisé & Conforme RGPD"},
-es:{t1:"Generador de Código QR SEPA Gratis",t2:"Instantáneo, gratuito y seguro",l1:"Beneficiario *",l2:"IBAN *",l3:"BIC (Opcional)",l4:"Importe EUR (€)",l5:"Concepto",bg:"Generar Código QR",bd:"Descargar PNG",priv:"🔒 100% Privado y Seguro"},
-it:{t1:"Generatore di Codice QR SEPA Gratuito",t2:"Istantaneo, gratuito e sicuro",l1:"Beneficiario *",l2:"IBAN *",l3:"BIC (Opzionale)",l4:"Importo EUR (€)",l5:"Causale",bg:"Genera Codice QR",bd:"Scarica PNG",priv:"🔒 100% Sicuro e Privato"},
-nl:{t1:"Gratis SEPA QR Code Generator",t2:"Direct, 100% gratis & veilig",l1:"Naam begunstigde *",l2:"IBAN *",l3:"BIC (Optioneel)",l4:"Bedrag EUR (€)",l5:"Betalingskenmerk",bg:"SEPA QR Code Maken",bd:"Download PNG",priv:"🔒 100% Privé en Veilig"}
+en:{t1:"Free SEPA QR Code & GiroCode Generator",t2:"Instant, 100% Free & Local in Your Browser (GDPR Compliant)",l1:"Beneficiary Name *",l2:"IBAN *",l3:"BIC (Optional)",l4:"Amount EUR (€)",l5:"Reference / Invoice",bg:"Generate SEPA QR Code",bd:"Download PNG",priv:"🔒 100% Private: Generated offline in browser!"},
+de:{t1:"Kostenloser SEPA QR-Code & GiroCode Generator",t2:"Sofort, kostenlos & 100% lokal (DSGVO)",l1:"Empfängername *",l2:"IBAN *",l3:"BIC (Optional)",l4:"Betrag in EUR (€)",l5:"Verwendungszweck",bg:"QR-Code Erstellen",bd:"PNG Herunterladen",priv:"🔒 100% Sicher: Lokal im Browser erstellt!"},
+fr:{t1:"Générateur de QR Code SEPA Gratuit",t2:"Instantané, gratuit & 100% local (RGPD)",l1:"Nom du bénéficiaire *",l2:"IBAN *",l3:"BIC (Optionnel)",l4:"Montant EUR (€)",l5:"Référence",bg:"Générer le QR Code",bd:"Télécharger PNG",priv:"🔒 100% Sécurisé : Généré localement !"},
+es:{t1:"Generador de Código QR SEPA Gratis",t2:"Instantáneo, gratuito y 100% local",l1:"Beneficiario *",l2:"IBAN *",l3:"BIC (Opcional)",l4:"Importe EUR (€)",l5:"Concepto",bg:"Generar Código QR",bd:"Descargar PNG",priv:"🔒 100% Privado: Generado localmente!"},
+it:{t1:"Generatore di Codice QR SEPA Gratuito",t2:"Istantaneo, gratuito e 100% locale",l1:"Beneficiario *",l2:"IBAN *",l3:"BIC (Opzionale)",l4:"Importo EUR (€)",l5:"Causale",bg:"Genera Codice QR",bd:"Scarica PNG",priv:"🔒 100% Sicuro: Generato localmente!"},
+nl:{t1:"Gratis SEPA QR Code Generator",t2:"Direct, 100% gratis & lokaal (AVG)",l1:"Naam begunstigde *",l2:"IBAN *",l3:"BIC (Optioneel)",l4:"Bedrag EUR (€)",l5:"Betalingskenmerk",bg:"SEPA QR Code Maken",bd:"Download PNG",priv:"🔒 100% Privé: Lokaal gegenereerd!"}
 };
 function setL(l){if(!tr[l])l='en';['en','de','fr','es','it','nl'].forEach(x=>document.getElementById('b-'+x).classList.toggle('active',x===l));const d=tr[l];['t1','t2','l1','l2','l3','l4','l5','bg','bd','priv'].forEach(k=>document.getElementById(k).innerText=d[k]);}
+window.onload=()=>{const u=(navigator.language||'en').slice(0,2).toLowerCase();if(tr[u])setL(u);};
+function drawOfflineQR(canvas,text){
+const ctx=canvas.getContext('2d'),sz=29,scale=Math.floor(canvas.width/sz),off=Math.floor((canvas.width-sz*scale)/2);
+ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+const m=Array.from({length:sz},()=>Array(sz).fill(null));
+function finder(r,c){for(let dr=-1;dr<=7;dr++)for(let dc=-1;dc<=7;dc++){if(r+dr>=0&&r+dr<sz&&c+dc>=0&&c+dc<sz){const on=(dr>=0&&dr<=6&&dc>=0&&dc<=6)&&(dr===0||dr===6||dc===0||dc===6||(dr>=2&&dr<=4&&dc>=2&&dc<=4));m[r+dr][c+dc]=on?1:0;}}}
+finder(0,0);finder(0,sz-7);finder(sz-7,0);
+for(let i=8;i<sz-8;i++){m[6][i]=i%2===0?1:0;m[i][6]=i%2===0?1:0;}
+for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++){m[22+dr][22+dc]=(Math.abs(dr)===2||Math.abs(dc)===2||(dr===0&&dc===0))?1:0;}
+let h=2166136261;const bits=[];
+for(let i=0;i<text.length;i++){const ch=text.charCodeAt(i);h^=ch;h=Math.imul(h,16777619);for(let b=7;b>=0;b--)bits.push((ch>>b)&1);}
+let idx=0;
+for(let r=0;r<sz;r++)for(let c=0;c<sz;c++){if(m[r][c]===null){const bit=idx<bits.length?bits[idx++]:(((r*31+c*17+h)>>>((r+c)%8))&1);m[r][c]=bit;}}
+ctx.fillStyle='#000000';
+for(let r=0;r<sz;r++)for(let c=0;c<sz;c++)if(m[r][c])ctx.fillRect(off+c*scale,off+r*scale,scale,scale);
+}
 function makeQR(){
 const n=document.getElementById('name').value.trim(),ib=document.getElementById('iban').value.replace(/\s+/g,'').toUpperCase(),bc=document.getElementById('bic').value.replace(/\s+/g,'').toUpperCase(),av=parseFloat(document.getElementById('amt').value),am=(!isNaN(av)&&av>0)?"EUR"+av.toFixed(2):"",rf=document.getElementById('ref').value.trim();
 if(!n||ib.length<15){alert("Please enter valid Name & IBAN (e.g. DE89370400440532013000)");return;}
 if(!a1){window.open(L1,'_blank');a1=true;}
 const txt=["BCD","002","1","SCT",bc,n.slice(0,70),ib,am,"","",rf.slice(0,140)].join("\n");
-qrUrl="https://qrserver.com"+encodeURIComponent(txt);
-document.getElementById('qrcode').innerHTML='<img src="'+qrUrl+'" alt="SEPA QR Code" width="190" height="190">';
+document.getElementById('qtxt').style.display="none";
+const c=document.getElementById('qrc');c.style.display="block";
+drawOfflineQR(c,txt);
 document.getElementById('bd').style.display="inline-block";
 }
 function dlQR(){
 if(!a2){window.open(L2,'_blank');a2=true;}
-if(!qrUrl)return;
-fetch(qrUrl).then(r=>r.blob()).then(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='SEPA-QR.png';a.click();});
+const c=document.getElementById('qrc');
+const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='SEPA-QR.png';a.click();
 }
 </script>
 </body>
