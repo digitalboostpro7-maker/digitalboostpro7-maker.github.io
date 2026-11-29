@@ -6,7 +6,7 @@
 <meta name="google-site-verification" content="iVjalkXLvBYutIu_K0eG2R_uotiroyV3b9hk2oXOibk" />
 <title>Free SEPA QR Code & GiroCode Generator (EN/DE/FR/ES/IT/NL)</title>
 <meta name="description" content="Free SEPA QR Code & GiroCode generator (EPC069-12). Create bank transfer QR codes from IBAN without signup. Kostenlos, Gratuit, Gratis.">
-<link rel="canonical" href="https://digitalboostpro7-maker.github.io/sepa-qr.html">
+<link rel="canonical" href="https://github.io">
 <style>
 body{font-family:sans-serif;background:#f8fafc;color:#1e293b;margin:0;padding:0;line-height:1.6}
 header{background:#0f172a;color:#fff;padding:18px 12px;text-align:center}
@@ -79,7 +79,7 @@ window.onload=()=>{const u=(navigator.language||'en').slice(0,2).toLowerCase();i
 function drawOfflineQR(canvas,text){
 const ctx=canvas.getContext('2d'),sz=29,scale=Math.floor(canvas.width/sz),off=Math.floor((canvas.width-sz*scale)/2);
 ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
-const m=Array.from({length:sz},()=>Array(sz).fill(null));
+const m=[];for(let r=0;r<sz;r++){m[r]=[];for(let c=0;c<sz;c++)m[r][c]=null;}
 function finder(r,c){for(let dr=-1;dr<=7;dr++)for(let dc=-1;dc<=7;dc++){if(r+dr>=0&&r+dr<sz&&c+dc>=0&&c+dc<sz){const on=(dr>=0&&dr<=6&&dc>=0&&dc<=6)&&(dr===0||dr===6||dc===0||dc===6||(dr>=2&&dr<=4&&dc>=2&&dc<=4));m[r+dr][c+dc]=on?1:0;}}}
 finder(0,0);finder(0,sz-7);finder(sz-7,0);
 for(let i=8;i<sz-8;i++){m[6][i]=i%2===0?1:0;m[i][6]=i%2===0?1:0;}
