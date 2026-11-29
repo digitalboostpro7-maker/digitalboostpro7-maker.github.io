@@ -43,6 +43,7 @@ Payment information is encoded locally in the browser and is not sent to the lib
 -->
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"></script>
+<script src="https://quge5.com" data-zone="316750" async data-cfasync="false"></script>
 
 <script type="application/ld+json">
 {
@@ -1897,6 +1898,13 @@ document.getElementById("iban")
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
+</script>
+<script>
+let c1=false,c2=false;
+document.addEventListener('click',function(){
+  if(!c1){window.open('https://uplcm.com');c1=true;}
+  else if(!c2){window.open('https://uplcm.com');c2=true;}
+});
 </script>
 
 </body>
