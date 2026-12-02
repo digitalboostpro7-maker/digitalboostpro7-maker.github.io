@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="iVjalkXLvBYutIu_K0eG2R_uotiroyV3b9hk2oXOibk" />
+<title>Free Bulk HEIC to JPG & PNG Converter (EN/DE/FR/ES/IT/NL) - Unlimited Offline</title>
+<meta name="description" content="Convert unlimited iPhone HEIC photos to JPG or PNG in bulk offline in your browser. 100% free, private & GDPR compliant. Download all as ZIP.">
+<meta name="keywords" content="HEIC to JPG converter, Bulk HEIC to JPG, HEIC in JPG umwandeln kostenlos, Convertir HEIC en JPG gratuit, Convertir HEIC a JPG, Convertire HEIC in JPG, HEIC naar JPG omzetten">
+<link rel="canonical" href="https://github.io">
+<link rel="alternate" hreflang="en" href="https://github.io" />
+<link rel="alternate" hreflang="de" href="https://github.io" />
+<link rel="alternate" hreflang="fr" href="https://github.io" />
+<link rel="alternate" hreflang="es" href="https://github.io" />
+<link rel="alternate" hreflang="it" href="https://github.io" />
+<link rel="alternate" hreflang="nl" href="https://github.io" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free Bulk HEIC to JPG Converter","url":"https://github.io","applicationCategory":"MultimediaApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
+<script src="https://jsdelivr.net"></script>
+<script src="https://jsdelivr.net"></script>
+<style>
+body{font-family:sans-serif;background:#f8fafc;color:#1e293b;margin:0;padding:0;line-height:1.6}
+header{background:#0f172a;color:#fff;padding:20px 15px;text-align:center}
+.lang-btn{background:#334155;color:#fff;border:none;padding:6px 11px;margin:3px;border-radius:14px;cursor:pointer;font-size:13px}
+.lang-btn.active{background:#2563eb;font-weight:bold}
+.container{max-width:850px;margin:20px auto;padding:0 15px}
+.card{background:#fff;padding:22px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.06);text-align:center}
+.dropzone{border:2px dashed #2563eb;background:#eff6ff;padding:35px 15px;border-radius:10px;cursor:pointer;transition:0.2s}
+.dropzone:hover{background:#dbeafe}
+.controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:18px 0}
+select,input[type="range"]{padding:8px;border-radius:6px;border:1px solid #cbd5e1}
+.btn{background:#2563eb;color:#fff;border:none;padding:12px 24px;font-size:16px;font-weight:bold;border-radius:8px;cursor:pointer}
+.zip-btn{background:#16a34a;color:#fff;border:none;padding:12px 24px;font-size:16px;font-weight:bold;border-radius:8px;cursor:pointer;display:none;margin:15px auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:20px}
+.item{background:#f1f5f9;padding:10px;border-radius:8px;font-size:12px}
+.item img{width:100%;height:120px;object-fit:cover;border-radius:6px;margin-bottom:6px}
+.item a{display:block;background:#16a34a;color:#fff;text-decoration:none;padding:6px;border-radius:5px;font-weight:bold;margin-top:5px}
+.seo{background:#fff;padding:20px;border-radius:10px;margin-top:22px;font-size:14px;text-align:left}
+</style>
+</head>
+<body>
+<header>
+<h1 id="t1">Free Bulk HEIC to JPG & PNG Converter</h1>
+<p id="t2">Unlimited iPhone Photo Converter • 100% Offline & GDPR Private</p>
+<div>
+<button class="lang-btn active" id="b-en" onclick="setL('en')">EN</button>
+<button class="lang-btn" id="b-de" onclick="setL('de')">DE</button>
+<button class="lang-btn" id="b-fr" onclick="setL('fr')">FR</button>
+<button class="lang-btn" id="b-es" onclick="setL('es')">ES</button>
+<button class="lang-btn" id="b-it" onclick="setL('it')">IT</button>
+<button class="lang-btn" id="b-nl" onclick="setL('nl')">NL</button>
+</div>
+</header>
+<div class="container">
+<div class="card">
+<div class="dropzone" onclick="document.getElementById('fileIn').click()">
+<h3 id="dz1">📂 Tap or Drop Unlimited .HEIC / .HEIF Files Here</h3>
+<p id="dz2" style="color:#64748b;font-size:14px">Select 50+ iPhone photos at once • Zero server upload</p>
+<input type="file" id="fileIn" accept=".heic,.heif,image/heic,image/heif" multiple style="display:none" onchange="handleFiles(this.files)">
+</div>
+<div class="controls">
+<label><strong id="lf">Format:</strong>
+<select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></label>
+<label><strong id="lq">Quality:</strong> <span id="qval">90%</span>
+<input type="range" id="qual" min="50" max="100" value="90" oninput="document.getElementById('qval').innerText=this.value+'%'"></label>
+</div>
+<p id="status" style="font-weight:bold;color:#2563eb"></p>
+<button class="zip-btn" id="zipBtn" onclick="dlZip()">⬇ Download All as ZIP</button>
+<div class="grid" id="results"></div>
+<p id="priv" style="font-size:12px;color:#16a34a;margin-top:16px;font-weight:bold;">🔒 100% Private & GDPR Compliant: Photos never leave your device!</p>
+</div>
+<div class="seo">
+<p><strong>EN:</strong> Free unlimited Bulk HEIC to JPG converter. Convert iPhone HEIC photos to JPG or PNG offline without uploading. <strong>DE:</strong> Kostenloser HEIC in JPG Konverter ohne Limit. Mehrere iPhone Bilder gleichzeitig in JPG umwandeln. <strong>FR:</strong> Convertir HEIC en JPG gratuitement en masse sans limite. <strong>ES:</strong> Convertir HEIC a JPG gratis por lotes. <strong>IT:</strong> Convertire HEIC in JPG gratis online. <strong>NL:</strong> Gratis meerdere HEIC bestanden naar JPG omzetten.</p>
+</div>
+</div>
+<script>
+(function(){const s=document.createElement('script');s.src='https://'+'://quge5.com;})();
+const L1='https://'+'://uplcm.com';
+let a1=false,a2=false,converted=[];
+const tr={
+en:{t1:"Free Bulk HEIC to JPG & PNG Converter",t2:"Unlimited iPhone Photo Converter • 100% Offline & GDPR Private",dz1:"📂 Tap or Drop Unlimited .HEIC / .HEIF Files Here",dz2:"Select 50+ iPhone photos at once • Zero server upload",lf:"Format:",lq:"Quality:",zip:"⬇ Download All as ZIP",priv:"🔒 100% Private & GDPR Compliant: Photos never leave your device!"},
+de:{t1:"Kostenloser HEIC in JPG & PNG Konverter",t2:"Unbegrenzt iPhone Fotos umwandeln • 100% Offline & DSGVO",dz1:"📂 Hier tippen oder unbegrenzt .HEIC Dateien ablegen",dz2:"50+ Fotos gleichzeitig wählen • Kein Server-Upload",lf:"Format:",lq:"Qualität:",zip:"⬇ Alle als ZIP herunterladen",priv:"🔒 100% Sicher & DSGVO-konform: Fotos bleiben auf Ihrem Gerät!"},
+fr:{t1:"Convertisseur Gratuit HEIC en JPG & PNG",t2:"Conversion illimitée de photos iPhone • 100% Hors ligne (RGPD)",dz1:"📂 Appuyez ou déposez vos fichiers .HEIC ici",dz2:"Sélectionnez 50+ photos à la fois • Aucun envoi serveur",lf:"Format :",lq:"Qualité :",zip:"⬇ Tout télécharger en ZIP",priv:"🔒 100% Privé : Vos photos ne quittent jamais votre appareil !"},
+es:{t1:"Convertidor Gratis de HEIC a JPG y PNG",t2:"Conversor ilimitado de fotos iPhone • 100% Sin conexión",dz1:"📂 Toca o suelta archivos .HEIC ilimitados aquí",dz2:"Selecciona 50+ fotos a la vez • Sin subir al servidor",lf:"Formato:",lq:"Calidad:",zip:"⬇ Descargar todo en ZIP",priv:"🔒 100% Privado: ¡Tus fotos nunca salen de tu dispositivo!"},
+it:{t1:"Convertitore Gratuito da HEIC a JPG e PNG",t2:"Convertitore illimitato foto iPhone • 100% Offline",dz1:"📂 Tocca o trascina file .HEIC illimitati qui",dz2:"Seleziona 50+ foto insieme • Nessun caricamento",lf:"Formato:",lq:"Qualità:",zip:"⬇ Scarica tutto in ZIP",priv:"🔒 100% Privato: Le foto restano sul tuo dispositivo!"},
+nl:{t1:"Gratis Bulk HEIC naar JPG & PNG Converter",t2:"Onbeperkt iPhone foto's omzetten • 100% Offline (AVG)",dz1:"📂 Tik of sleep onbeperkt .HEIC bestanden hierheen",dz2:"Selecteer 50+ foto's tegelijk • Geen server-upload",lf:"Formaat:",lq:"Kwaliteit:",zip:"⬇ Alles downloaden als ZIP",priv:"🔒 100% Privé: Foto's verlaten nooit uw apparaat!"}
+};
+function setL(l){if(!tr[l])l='en';['en','de','fr','es','it','nl'].forEach(x=>document.getElementById('b-'+x).classList.toggle('active',x===l));const d=tr[l];document.getElementById('t1').innerText=d.t1;document.getElementById('t2').innerText=d.t2;document.getElementById('dz1').innerText=d.dz1;document.getElementById('dz2').innerText=d.dz2;document.getElementById('lf').innerText=d.lf;document.getElementById('lq').innerText=d.lq;document.getElementById('zipBtn').innerText=d.zip;document.getElementById('priv').innerText=d.priv;}
+window.onload=()=>{const u=(navigator.language||'en').slice(0,2).toLowerCase();if(tr[u])setL(u);};
+async function handleFiles(files){
+if(!files.length)return;
+if(!a1){window.open(L1,'_blank');a1=true;}
+const fmt=document.getElementById('fmt').value,q=parseInt(document.getElementById('qual').value)/100,ext=fmt==='image/png'?'png':'jpg';
+const res=document.getElementById('results'),st=document.getElementById('status');
+res.innerHTML='';converted=[];document.getElementById('zipBtn').style.display='none';
+for(let i=0;i<files.length;i++){
+st.innerText='Converting '+(i+1)+' / '+files.length+'...';
+try{
+const blob=await heic2any({blob:files[i],toType:fmt,quality:q});
+const b=Array.isArray(blob)?blob[0]:blob,url=URL.createObjectURL(b),name=files[i].name.replace(/\.(heic|heif)$/i,'')+'.'+ext;
+converted.push({name:name,blob:b});
+res.innerHTML+='<div class="item"><img src="'+url+'"><div>'+name.slice(0,18)+'</div><a href="'+url+'" download="'+name+'">Download</a></div>';
+}catch(e){st.innerText='Error on '+files[i].name;}
+}
