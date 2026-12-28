@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -218,3 +219,1247 @@ main {
     overflow-y: auto;
     padding: 10px;
 }
+
+.file-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #334155;
+    padding: 7px 3px;
+    border-bottom: 1px solid #e2e8f0;
+    overflow-wrap: anywhere;
+}
+
+.file-item:last-child {
+    border-bottom: none;
+}
+
+/* CONTROLS */
+
+.controls {
+    margin-top: 22px;
+    display: none;
+}
+
+.control-group {
+    margin-bottom: 19px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 14px;
+    color: #1e293b;
+    outline: none;
+}
+
+select:focus {
+    border-color: var(--blue);
+}
+
+.quality-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.quality-value {
+    color: var(--blue);
+    font-weight: 800;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--blue);
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+/* CONVERT BUTTON */
+
+.convert-btn {
+    width: 100%;
+    border: none;
+    background: var(--blue);
+    color: white;
+    padding: 15px 12px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+    margin-top: 5px;
+}
+
+.convert-btn:hover {
+    background: var(--blue-hover);
+}
+
+.convert-btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* MONETAG SPACE */
+
+.ad-placeholder {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+/* PRIVACY */
+
+.privacy-badge {
+    margin-top: 19px;
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 9px;
+    padding: 12px 9px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* PROGRESS */
+
+.progress-wrap {
+    display: none;
+    margin-top: 17px;
+}
+
+.progress-text {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1e40af;
+}
+
+.progress-track {
+    height: 9px;
+    width: 100%;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #2563eb;
+    border-radius: 20px;
+    transition: width .25s;
+}
+
+/* SEO SECTION */
+
+.seo-section {
+    max-width: 900px;
+    margin: 35px auto 0;
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, .04);
+}
+
+.seo-section h2 {
+    font-size: 21px;
+    margin-bottom: 17px;
+}
+
+.seo-item {
+    margin-bottom: 17px;
+}
+
+.seo-item h3 {
+    font-size: 15px;
+    color: #1d4ed8;
+    margin-bottom: 5px;
+}
+
+.seo-item p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #64748b;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* MOBILE */
+
+@media(max-width: 480px) {
+    header {
+        padding: 22px 12px;
+    }
+
+    .converter-card {
+        padding: 20px 16px;
+    }
+
+    main {
+        padding: 23px 12px;
+    }
+
+    .card-heading h2 {
+        font-size: 20px;
+    }
+
+    .dropzone {
+        min-height: 190px;
+    }
+
+    .seo-section {
+        padding: 19px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+
+        <h1 data-i18n="title">
+            Free Bulk HEIC to JPG & PNG Converter
+        </h1>
+
+        <p data-i18n="subtitle">
+            Unlimited iPhone Photo Converter • 100% Offline & GDPR Private
+        </p>
+
+        <div class="languages" aria-label="Select language">
+
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="de">DE</button>
+            <button class="lang-btn" data-lang="fr">FR</button>
+            <button class="lang-btn" data-lang="es">ES</button>
+            <button class="lang-btn" data-lang="it">IT</button>
+            <button class="lang-btn" data-lang="nl">NL</button>
+
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <section class="converter-card">
+
+        <div class="card-heading">
+            <h2 data-i18n="heading">Convert Your iPhone Photos</h2>
+
+            <p data-i18n="description">
+                Fast, free and secure HEIC image conversion.
+            </p>
+        </div>
+
+        <!-- FILE DROPZONE -->
+
+        <div class="dropzone" id="dropzone" role="button"
+             tabindex="0" aria-controls="fileInput">
+
+            <div class="folder-icon">📁</div>
+
+            <h3 data-i18n="dropTitle">
+                Tap or Drop Unlimited .HEIC / .HEIF Files Here
+            </h3>
+
+            <p data-i18n="dropSub">
+                Select 50+ iPhone photos at once • Zero server upload
+            </p>
+
+        </div>
+
+        <input
+            type="file"
+            id="fileInput"
+            accept=".heic,.heif,image/heic,image/heif"
+            multiple
+        >
+
+        <!-- STATUS -->
+
+        <div id="status" class="status" role="status"
+             aria-live="polite"></div>
+
+        <!-- SELECTED FILES -->
+
+        <div class="file-list" id="fileList"></div>
+
+        <!-- CONVERSION CONTROLS -->
+
+        <div class="controls" id="controls">
+
+            <div class="control-group">
+
+                <label for="format" data-i18n="formatLabel">
+                    Output Format
+                </label>
+
+                <select id="format">
+                    <option value="image/jpeg">JPG (JPEG)</option>
+                    <option value="image/png">PNG</option>
+                </select>
+
+            </div>
+
+            <div class="control-group">
+
+                <div class="quality-header">
+
+                    <label for="quality" data-i18n="qualityLabel">
+                        Image Quality
+                    </label>
+
+                    <span class="quality-value" id="qualityValue">
+                        90%
+                    </span>
+
+                </div>
+
+                <input
+                    type="range"
+                    id="quality"
+                    min="50"
+                    max="100"
+                    value="90"
+                >
+
+            </div>
+
+            <button class="convert-btn" id="convertBtn">
+                ⬇ Convert & Download
+            </button>
+
+            <!-- MONETAG DIRECT LINK BUTTON HERE -->
+
+            <div class="ad-placeholder">
+                <!-- Advertisement placement -->
+            </div>
+
+            <!-- PRIVACY BADGE -->
+
+            <div class="privacy-badge" data-i18n="privacy">
+                🔒 100% Private & GDPR Compliant: Photos never leave your device!
+            </div>
+
+            <!-- PROGRESS -->
+
+            <div class="progress-wrap" id="progressWrap">
+
+                <div class="progress-text" id="progressText">
+                    Preparing...
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MULTILINGUAL SEO CONTENT -->
+
+    <section class="seo-section">
+
+        <h2 data-i18n="seoHeading">
+            Free Online HEIC Image Converter
+        </h2>
+
+        <div class="seo-item">
+            <h3>English</h3>
+            <p>
+                Convert HEIC and HEIF iPhone photos into JPG or PNG
+                formats for free. Select multiple images, adjust
+                image quality and download converted photos in a ZIP
+                file. All photo processing happens locally in your
+                browser without uploading your images to a server.
+            </p>
+        </div>
+
+        <div class="seo-item">
+            <h3>Deutsch</h3>
+            <p>
+                Konvertieren Sie HEIC- und HEIF-iPhone-Fotos kostenlos
+                in JPG oder PNG. Wählen Sie mehrere Bilder gleichzeitig
+                aus und laden Sie Ihre konvertierten Fotos als ZIP-Datei
+                herunter. Ihre Bilder bleiben auf Ihrem Gerät.
+            </p>
+        </div>
+
+        <div class="seo-item">
+            <h3>Français</h3>
+            <p>
+                Convertissez gratuitement vos photos iPhone HEIC et
+                HEIF en JPG ou PNG. Sélectionnez plusieurs images,
+                ajustez la qualité et téléchargez toutes vos photos
+                dans une archive ZIP. Le traitement reste dans votre
+                navigateur.
+            </p>
+        </div>
+
+        <div class="seo-item">
+            <h3>Español</h3>
+            <p>
+                Convierte gratis tus fotos HEIC y HEIF de iPhone a
+                JPG o PNG. Selecciona varias imágenes, ajusta la
+                calidad y descarga todas las fotos convertidas en
+                un archivo ZIP. Tus imágenes permanecen en tu
+                dispositivo.
+            </p>
+        </div>
+
+        <div class="seo-item">
+            <h3>Italiano</h3>
+            <p>
+                Converti gratuitamente le foto HEIC e HEIF del tuo
+                iPhone in formato JPG o PNG. Seleziona più immagini,
+                regola la qualità e scarica le foto convertite in
+                un archivio ZIP. Le immagini rimangono sul tuo
+                dispositivo.
+            </p>
+        </div>
+
+        <div class="seo-item">
+            <h3>Nederlands</h3>
+            <p>
+                Converteer gratis HEIC- en HEIF-foto's van je iPhone
+                naar JPG of PNG. Selecteer meerdere afbeeldingen,
+                pas de kwaliteit aan en download alle geconverteerde
+                foto's als ZIP-bestand. Je foto's blijven op je eigen
+                apparaat.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>
+        © <span id="year"></span>
+        HEIC Converter. All rights reserved.
+    </p>
+    <p data-i18n="footer">
+        Free, private and browser-based image conversion.
+    </p>
+</footer>
+
+<script>
+
+/* =========================================
+   TRANSLATIONS
+========================================= */
+
+const translations = {
+
+en: {
+    title: "Free Bulk HEIC to JPG & PNG Converter",
+    subtitle: "Unlimited iPhone Photo Converter • 100% Offline & GDPR Private",
+    heading: "Convert Your iPhone Photos",
+    description: "Fast, free and secure HEIC image conversion.",
+    dropTitle: "Tap or Drop Unlimited .HEIC / .HEIF Files Here",
+    dropSub: "Select 50+ iPhone photos at once • Zero server upload",
+    formatLabel: "Output Format",
+    qualityLabel: "Image Quality",
+    convert: "⬇ Convert & Download",
+    zip: "⬇ Download All as ZIP",
+    privacy: "🔒 100% Private & GDPR Compliant: Photos never leave your device!",
+    seoHeading: "Free Online HEIC Image Converter",
+    footer: "Free, private and browser-based image conversion.",
+    selected: "file(s) selected & ready!",
+    invalid: "Please select valid HEIC or HEIF files.",
+    converting: "⏳ Converting {current} of {total}...",
+    complete: "✅ Conversion completed successfully!",
+    partial: "⚠️ Conversion finished with {count} failed file(s).",
+    failed: "❌ Conversion failed. Please try another file.",
+    noLibraries: "Required libraries could not load. Connect to the internet and reload the page.",
+    errors: "Some files could not be converted:",
+    empty: "Please select at least one HEIC or HEIF file.",
+    working: "Please wait...",
+    noSuccess: "No files could be converted. Please check your files.",
+    dropped: "Drop your HEIC files here"
+},
+
+de: {
+    title: "Kostenloser HEIC zu JPG & PNG Konverter",
+    subtitle: "Unbegrenzter iPhone-Fotokonverter • 100 % privat",
+    heading: "Konvertieren Sie Ihre iPhone-Fotos",
+    description: "Schnelle, kostenlose und sichere HEIC-Konvertierung.",
+    dropTitle: "HEIC / HEIF-Dateien hier auswählen oder ablegen",
+    dropSub: "50+ iPhone-Fotos gleichzeitig auswählen • Kein Upload",
+    formatLabel: "Ausgabeformat",
+    qualityLabel: "Bildqualität",
+    convert: "⬇ Konvertieren & Herunterladen",
+    zip: "⬇ Alles als ZIP herunterladen",
+    privacy: "🔒 100 % privat: Ihre Fotos verlassen niemals Ihr Gerät!",
+    seoHeading: "Kostenloser Online-HEIC-Konverter",
+    footer: "Kostenlose und private Bildkonvertierung im Browser.",
+    selected: "Datei(en) ausgewählt und bereit!",
+    invalid: "Bitte gültige HEIC- oder HEIF-Dateien auswählen.",
+    converting: "⏳ Konvertiere {current} von {total}...",
+    complete: "✅ Konvertierung erfolgreich abgeschlossen!",
+    partial: "⚠️ {count} Datei(en) konnten nicht konvertiert werden.",
+    failed: "❌ Konvertierung fehlgeschlagen. Bitte andere Datei versuchen.",
+    noLibraries: "Bibliotheken konnten nicht geladen werden. Bitte Internetverbindung prüfen.",
+    errors: "Einige Dateien konnten nicht konvertiert werden:",
+    empty: "Bitte mindestens eine HEIC- oder HEIF-Datei auswählen.",
+    working: "Bitte warten...",
+    noSuccess: "Keine Dateien konnten konvertiert werden.",
+    dropped: "HEIC-Dateien hier ablegen"
+},
+
+fr: {
+    title: "Convertisseur HEIC vers JPG et PNG gratuit",
+    subtitle: "Convertisseur iPhone illimité • 100 % privé",
+    heading: "Convertissez vos photos iPhone",
+    description: "Conversion HEIC rapide, gratuite et sécurisée.",
+    dropTitle: "Sélectionnez ou déposez vos fichiers HEIC / HEIF ici",
+    dropSub: "Sélectionnez plus de 50 photos • Aucun envoi serveur",
+    formatLabel: "Format de sortie",
+    qualityLabel: "Qualité de l'image",
+    convert: "⬇ Convertir et télécharger",
+    zip: "⬇ Tout télécharger en ZIP",
+    privacy: "🔒 100 % privé : vos photos ne quittent jamais votre appareil !",
+    seoHeading: "Convertisseur d'images HEIC gratuit",
+    footer: "Conversion d'images gratuite et privée dans le navigateur.",
+    selected: "fichier(s) sélectionné(s) et prêt(s) !",
+    invalid: "Veuillez sélectionner des fichiers HEIC ou HEIF valides.",
+    converting: "⏳ Conversion de {current} sur {total}...",
+    complete: "✅ Conversion terminée avec succès !",
+    partial: "⚠️ {count} fichier(s) n'ont pas pu être convertis.",
+    failed: "❌ Échec de la conversion. Essayez un autre fichier.",
+    noLibraries: "Impossible de charger les bibliothèques. Vérifiez votre connexion Internet.",
+    errors: "Certains fichiers n'ont pas pu être convertis :",
+    empty: "Veuillez sélectionner au moins un fichier HEIC ou HEIF.",
+    working: "Veuillez patienter...",
+    noSuccess: "Aucun fichier n'a pu être converti.",
+    dropped: "Déposez vos fichiers HEIC ici"
+},
+
+es: {
+    title: "Convertidor HEIC a JPG y PNG gratis",
+    subtitle: "Convertidor ilimitado de iPhone • 100 % privado",
+    heading: "Convierte tus fotos de iPhone",
+    description: "Conversión HEIC rápida, gratuita y segura.",
+    dropTitle: "Selecciona o arrastra archivos HEIC / HEIF aquí",
+    dropSub: "Selecciona más de 50 fotos • Sin subir archivos",
+    formatLabel: "Formato de salida",
+    qualityLabel: "Calidad de imagen",
+    convert: "⬇ Convertir y descargar",
+    zip: "⬇ Descargar todo en ZIP",
+    privacy: "🔒 100 % privado: ¡tus fotos nunca salen de tu dispositivo!",
+    seoHeading: "Convertidor de imágenes HEIC gratuito",
+    footer: "Conversión de imágenes gratuita y privada en el navegador.",
+    selected: "archivo(s) seleccionado(s) y listo(s)!",
+    invalid: "Selecciona archivos HEIC o HEIF válidos.",
+    converting: "⏳ Convirtiendo {current} de {total}...",
+    complete: "✅ ¡Conversión completada correctamente!",
+    partial: "⚠️ No se pudieron convertir {count} archivo(s).",
+    failed: "❌ Error de conversión. Intenta con otro archivo.",
+    noLibraries: "No se pudieron cargar las bibliotecas. Comprueba tu conexión.",
+    errors: "No se pudieron convertir algunos archivos:",
+    empty: "Selecciona al menos un archivo HEIC o HEIF.",
+    working: "Espera un momento...",
+    noSuccess: "No se pudo convertir ningún archivo.",
+    dropped: "Suelta tus archivos HEIC aquí"
+},
+
+it: {
+    title: "Convertitore HEIC in JPG e PNG gratuito",
+    subtitle: "Convertitore iPhone illimitato • 100% privato",
+    heading: "Converti le tue foto iPhone",
+    description: "Conversione HEIC veloce, gratuita e sicura.",
+    dropTitle: "Seleziona o trascina qui i file HEIC / HEIF",
+    dropSub: "Seleziona oltre 50 foto • Nessun caricamento",
+    formatLabel: "Formato di output",
+    qualityLabel: "Qualità immagine",
+    convert: "⬇ Converti e scarica",
+    zip: "⬇ Scarica tutto in ZIP",
+    privacy: "🔒 100% privato: le tue foto non lasciano mai il dispositivo!",
+    seoHeading: "Convertitore HEIC online gratuito",
+    footer: "Conversione immagini gratuita e privata nel browser.",
+    selected: "file selezionati e pronti!",
+    invalid: "Seleziona file HEIC o HEIF validi.",
+    converting: "⏳ Conversione di {current} su {total}...",
+    complete: "✅ Conversione completata con successo!",
+    partial: "⚠️ {count} file non sono stati convertiti.",
+    failed: "❌ Conversione non riuscita. Prova un altro file.",
+    noLibraries: "Impossibile caricare le librerie. Controlla la connessione.",
+    errors: "Alcuni file non sono stati convertiti:",
+    empty: "Seleziona almeno un file HEIC o HEIF.",
+    working: "Attendere prego...",
+    noSuccess: "Nessun file è stato convertito.",
+    dropped: "Trascina qui i tuoi file HEIC"
+},
+
+nl: {
+    title: "Gratis HEIC naar JPG & PNG Converter",
+    subtitle: "Onbeperkte iPhone-fotoconverter • 100% privé",
+    heading: "Converteer je iPhone-foto's",
+    description: "Snelle, gratis en veilige HEIC-conversie.",
+    dropTitle: "Selecteer of sleep HEIC / HEIF-bestanden hierheen",
+    dropSub: "Selecteer meer dan 50 foto's • Geen serverupload",
+    formatLabel: "Uitvoerformaat",
+    qualityLabel: "Beeldkwaliteit",
+    convert: "⬇ Converteren en downloaden",
+    zip: "⬇ Alles downloaden als ZIP",
+    privacy: "🔒 100% privé: je foto's verlaten nooit je apparaat!",
+    seoHeading: "Gratis online HEIC-afbeeldingsconverter",
+    footer: "Gratis en privé afbeeldingsconversie in je browser.",
+    selected: "bestand(en) geselecteerd en klaar!",
+    invalid: "Selecteer geldige HEIC- of HEIF-bestanden.",
+    converting: "⏳ Bezig met converteren: {current} van {total}...",
+    complete: "✅ Conversie succesvol afgerond!",
+    partial: "⚠️ {count} bestand(en) konden niet worden geconverteerd.",
+    failed: "❌ Conversie mislukt. Probeer een ander bestand.",
+    noLibraries: "Bibliotheken konden niet worden geladen. Controleer je internetverbinding.",
+    errors: "Sommige bestanden konden niet worden geconverteerd:",
+    empty: "Selecteer minimaal één HEIC- of HEIF-bestand.",
+    working: "Even geduld...",
+    noSuccess: "Er konden geen bestanden worden geconverteerd.",
+    dropped: "Sleep je HEIC-bestanden hierheen"
+}
+
+};
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const fileInput = document.getElementById("fileInput");
+const dropzone = document.getElementById("dropzone");
+const fileList = document.getElementById("fileList");
+const statusBox = document.getElementById("status");
+const controls = document.getElementById("controls");
+const convertBtn = document.getElementById("convertBtn");
+const formatSelect = document.getElementById("format");
+const qualityInput = document.getElementById("quality");
+const qualityValue = document.getElementById("qualityValue");
+const progressWrap = document.getElementById("progressWrap");
+const progressText = document.getElementById("progressText");
+const progressBar = document.getElementById("progressBar");
+
+let selectedFiles = [];
+let currentLanguage = "en";
+let isConverting = false;
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/* =========================================
+   LANGUAGE HANDLER
+========================================= */
+
+function t(key) {
+    return translations[currentLanguage][key] ||
+           translations.en[key] || key;
+}
+
+function setLanguage(lang) {
+
+    if (!translations[lang]) return;
+
+    currentLanguage = lang;
+
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        el.textContent = t(key);
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle(
+            "active",
+            btn.dataset.lang === lang
+        );
+    });
+
+    updateConvertButton();
+
+    if (selectedFiles.length && !isConverting) {
+        showStatus(
+            "success",
+            `✅ ${selectedFiles.length} ${t("selected")}`
+        );
+    }
+}
+
+document.querySelectorAll(".lang-btn").forEach(btn => {
+
+    btn.addEventListener("click", () => {
+        setLanguage(btn.dataset.lang);
+    });
+
+});
+
+/* =========================================
+   STATUS
+========================================= */
+
+function showStatus(type, message) {
+
+    statusBox.className = "status " + type;
+    statusBox.textContent = message;
+
+}
+
+function hideStatus() {
+
+    statusBox.className = "status";
+    statusBox.textContent = "";
+
+}
+
+/* =========================================
+   FILE PICKER
+========================================= */
+
+dropzone.addEventListener("click", () => {
+
+    if (!isConverting) {
+        fileInput.click();
+    }
+
+});
+
+dropzone.addEventListener("keydown", event => {
+
+    if (
+        !isConverting &&
+        (event.key === "Enter" || event.key === " ")
+    ) {
+        event.preventDefault();
+        fileInput.click();
+    }
+
+});
+
+fileInput.addEventListener("change", event => {
+
+    handleFiles(event.target.files);
+
+    // Allows selecting the same files again.
+    fileInput.value = "";
+
+});
+
+/* =========================================
+   DRAG AND DROP
+========================================= */
+
+["dragenter", "dragover"].forEach(name => {
+
+    dropzone.addEventListener(name, event => {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (!isConverting) {
+            dropzone.classList.add("dragover");
+        }
+
+    });
+
+});
+
+["dragleave", "drop"].forEach(name => {
+
+    dropzone.addEventListener(name, event => {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        dropzone.classList.remove("dragover");
+
+    });
+
+});
+
+dropzone.addEventListener("drop", event => {
+
+    if (!isConverting) {
+        handleFiles(event.dataTransfer.files);
+    }
+
+});
+
+/* =========================================
+   FILE VALIDATION
+========================================= */
+
+function isHeicFile(file) {
+
+    const name = file.name.toLowerCase();
+
+    return (
+        name.endsWith(".heic") ||
+        name.endsWith(".heif") ||
+        file.type.toLowerCase() === "image/heic" ||
+        file.type.toLowerCase() === "image/heif"
+    );
+
+}
+
+/* =========================================
+   SELECT FILES
+========================================= */
+
+function handleFiles(fileCollection) {
+
+    if (isConverting) return;
+
+    const incoming = Array.from(fileCollection);
+
+    if (!incoming.length) return;
+
+    const validFiles = incoming.filter(isHeicFile);
+
+    const rejected = incoming.length - validFiles.length;
+
+    if (!validFiles.length) {
+
+        showStatus("error", t("invalid"));
+        return;
+
+    }
+
+    selectedFiles = validFiles;
+
+    renderFiles();
+
+    controls.style.display = "block";
+
+    showStatus(
+        "success",
+        `✅ ${selectedFiles.length} ${t("selected")}`
+    );
+
+    if (rejected > 0) {
+
+        showStatus(
+            "info",
+            `⚠️ ${selectedFiles.length} selected. ${rejected} invalid file(s) skipped.`
+        );
+
+    }
+
+    progressWrap.style.display = "none";
+    progressBar.style.width = "0%";
+
+    convertBtn.disabled = false;
+
+    updateConvertButton();
+
+}
+
+/* =========================================
+   FILE LIST
+========================================= */
+
+function renderFiles() {
+
+    fileList.innerHTML = "";
+    fileList.style.display = "block";
+
+    selectedFiles.forEach((file, index) => {
+
+        const item = document.createElement("div");
+
+        item.className = "file-item";
+
+        const icon = document.createElement("span");
+        icon.textContent = "🖼️";
+
+        const name = document.createElement("span");
+
+        name.textContent =
+            `${index + 1}. ${file.name}`;
+
+        item.appendChild(icon);
+        item.appendChild(name);
+
+        fileList.appendChild(item);
+
+    });
+
+}
+
+/* =========================================
+   QUALITY SLIDER
+========================================= */
+
+qualityInput.addEventListener("input", () => {
+
+    qualityValue.textContent =
+        qualityInput.value + "%";
+
+});
+
+/* =========================================
+   BUTTON TEXT
+========================================= */
+
+function updateConvertButton() {
+
+    if (isConverting) return;
+
+    if (selectedFiles.length >= 2) {
+        convertBtn.textContent = t("zip");
+    } else {
+        convertBtn.textContent = t("convert");
+    }
+
+}
+
+/* =========================================
+   DOWNLOAD HELPER
+========================================= */
+
+function downloadBlob(blob, filename) {
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = filename;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => {
+        URL.revokeObjectURL(url);
+    }, 60000);
+
+}
+
+/* =========================================
+   UNIQUE ZIP FILENAMES
+========================================= */
+
+function makeUniqueName(filename, usedNames) {
+
+    const parts = filename.split(".");
+    const extension = parts.pop();
+    const base = parts.join(".");
+
+    let name = filename;
+    let counter = 1;
+
+    while (usedNames.has(name.toLowerCase())) {
+
+        name = `${base}_${counter}.${extension}`;
+        counter++;
+
+    }
+
+    usedNames.add(name.toLowerCase());
+
+    return name;
+
+}
+
+/* =========================================
+   CONVERT SINGLE HEIC FILE
+========================================= */
+
+async function convertFile(file, mimeType, quality) {
+
+    if (typeof window.heic2any !== "function") {
+
+        throw new Error("HEIC converter library unavailable.");
+
+    }
+
+    const output = await window.heic2any({
+
+        blob: file,
+
+        toType: mimeType,
+
+        quality: quality,
+
+        multiple: false
+
+    });
+
+    const blob = Array.isArray(output)
+        ? output[0]
+        : output;
+
+    if (!(blob instanceof Blob) || blob.size === 0) {
+
+        throw new Error("Invalid conversion output.");
+
+    }
+
+    return blob;
+
+}
+
+/* =========================================
+   MAIN CONVERSION
+========================================= */
+
+convertBtn.addEventListener("click", async () => {
+
+    if (isConverting) return;
+
+    if (!selectedFiles.length) {
+
+        showStatus("error", t("empty"));
+        return;
+
+    }
+
+    if (
+        typeof window.heic2any !== "function" ||
+        typeof window.JSZip !== "function"
+    ) {
+
+        showStatus("error", t("noLibraries"));
+        return;
+
+    }
+
+    isConverting = true;
+
+    convertBtn.disabled = true;
+
+    convertBtn.textContent = t("working");
+
+    progressWrap.style.display = "block";
+
+    progressBar.style.width = "0%";
+
+    hideStatus();
+
+    const mimeType = formatSelect.value;
+
+    const extension =
+        mimeType === "image/jpeg" ? "jpg" : "png";
+
+    const quality =
+        Number(qualityInput.value) / 100;
+
+    const total = selectedFiles.length;
+
+    const successful = [];
+    const errors = [];
+
+    const usedNames = new Set();
+
+    try {
+
+        for (let i = 0; i < total; i++) {
+
+            const file = selectedFiles[i];
+
+            progressText.textContent =
+                t("converting")
+                .replace("{current}", i + 1)
+                .replace("{total}", total);
+
+            try {
+
+                const convertedBlob = await convertFile(
+                    file,
+                    mimeType,
+                    quality
+                );
+
+                const originalName = file.name
+                    .replace(/\.(heic|heif)$/i, "");
+
+                const desiredName =
+                    originalName + "." + extension;
+
+                const outputName = makeUniqueName(
+                    desiredName,
+                    usedNames
+                );
+
+                successful.push({
+                    blob: convertedBlob,
+                    name: outputName
+                });
+
+            } catch (error) {
+
+                console.error(
+                    "Conversion error:",
+                    file.name,
+                    error
+                );
+
+                errors.push(file.name);
+
+            }
+
+            const percentage =
+                Math.round(((i + 1) / total) * 100);
+
+            progressBar.style.width =
+                percentage + "%";
+
+        }
+
+        if (!successful.length) {
+
+            throw new Error("NO_SUCCESS");
+
+        }
+
+        /* SINGLE FILE: DIRECT DOWNLOAD */
+
+        if (total === 1 && successful.length === 1) {
+
+            downloadBlob(
+                successful[0].blob,
+                successful[0].name
+            );
+
+        }
+
+        /* MULTIPLE FILES: ZIP DOWNLOAD */
+
+        else {
+
+            progressText.textContent =
+                t("working");
+
+            const zip = new JSZip();
+
+            successful.forEach(item => {
+
+                zip.file(
+                    item.name,
+                    item.blob
+                );
+
+            });
+
+            const zipBlob = await zip.generateAsync({
+
+                type: "blob",
+
+                compression: "DEFLATE",
+
+                compressionOptions: {
+                    level: 5
+                }
+
+            }, metadata => {
+
+                progressText.textContent =
+                    t("working") +
+                    " " +
+                    Math.round(metadata.percent) +
+                    "%";
+
+                progressBar.style.width =
+                    Math.round(metadata.percent) + "%";
+
+            });
+
+            downloadBlob(
+                zipBlob,
+                "HEIC_Converted_Images.zip"
+            );
+
+        }
+
+        /* FINAL STATUS */
+
+        if (errors.length) {
+
+            showStatus(
+                "info",
+                t("partial").replace(
+                    "{count}",
+                    errors.length
+                ) +
+                " " +
+                t("errors") +
+                " " +
+                errors.join(", ")
+            );
+
+        } else {
+
+            showStatus(
+                "success",
+                t("complete")
+            );
+
+        }
+
+        progressText.textContent =
+            errors.length
+            ? t("partial").replace("{count}", errors.length)
+            : t("complete");
+
+    } catch (error) {
+
+        console.error("Bulk conversion error:", error);
+
+        showStatus(
+            "error",
+            error.message === "NO_SUCCESS"
+                ? t("noSuccess")
+                : t("failed")
+        );
+
+        progressText.textContent = t("failed");
+
+    } finally {
+
+        isConverting = false;
+
+        convertBtn.disabled = false;
+
+        updateConvertButton();
+
+    }
+
+});
+
+/* =========================================
+   INITIALIZATION
+========================================= */
+
+setLanguage("en");
+
+</script>
+
+</body>
+</html>
