@@ -1,206 +1,220 @@
-const icon = document.createElement("span");
-        icon.textContent = "🖼️";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
 
-        const name = document.createElement("span");
+<title>Free Bulk HEIC to JPG & PNG Converter</title>
 
-        name.textContent =
-            ${index + 1}. ${file.name};
+<meta name="description" content="Convert unlimited HEIC and HEIF iPhone photos to JPG or PNG online for free. Bulk conversion, ZIP download, private browser-based processing.">
+<meta name="keywords" content="HEIC to JPG, HEIC to PNG, bulk HEIC converter, free HEIC converter, iPhone photo converter, HEIF converter, offline image converter">
+<meta name="robots" content="index, follow">
 
-        item.appendChild(icon);
-        item.appendChild(name);
+<!-- MONETAG MULTITAG SCRIPT HERE -->
 
-        fileList.appendChild(item);
+<!-- HEIC2ANY VERSION 0.0.4 -->
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 
-    });
+<!-- JSZIP VERSION 3.10.1 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-/* =========================================
-   QUALITY SLIDER
-========================================= */
-
-qualityInput.addEventListener("input", () => {
-
-    qualityValue.textContent =
-        qualityInput.value + "%";
-
-});
-
-/* =========================================
-   BUTTON TEXT
-========================================= */
-
-function updateConvertButton() {
-
-    if (isConverting) return;
-
-    if (selectedFiles.length >= 2) {
-        convertBtn.textContent = t("zip");
-    } else {
-        convertBtn.textContent = t("convert");
-    }
-
+:root {
+    --navy: #0f172a;
+    --blue: #2563eb;
+    --blue-hover: #1d4ed8;
+    --light-bg: #f3f6fb;
+    --text: #1e293b;
+    --muted: #64748b;
+    --green: #15803d;
 }
 
-/* =========================================
-   DOWNLOAD HELPER
-========================================= */
-
-function downloadBlob(blob, filename) {
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = filename;
-
-    document.body.appendChild(link);
-
-    link.click();
-
-    link.remove();
-
-    setTimeout(() => {
-        URL.revokeObjectURL(url);
-    }, 60000);
-
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--light-bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
 }
 
-/* =========================================
-   UNIQUE ZIP FILENAMES
-========================================= */
+/* HEADER */
 
-function makeUniqueName(filename, usedNames) {
-
-    const parts = filename.split(".");
-    const extension = parts.pop();
-    const base = parts.join(".");
-
-    let name = filename;
-    let counter = 1;
-
-    while (usedNames.has(name.toLowerCase())) {
-
-        name = ${base}_${counter}.${extension};
-        counter++;
-
-    }
-
-    usedNames.add(name.toLowerCase());
-
-    return name;
-
+header {
+    background: var(--navy);
+    color: white;
+    padding: 27px 16px 23px;
+    text-align: center;
 }
 
-/* =========================================
-   CONVERT SINGLE HEIC FILE
-========================================= */
-
-async function convertFile(file, mimeType, quality) {
-
-    if (typeof window.heic2any !== "function") {
-
-        throw new Error("HEIC converter library unavailable.");
-
-    }
-
-    const output = await window.heic2any({
-
-        blob: file,
-
-        toType: mimeType,
-
-        quality: quality,
-
-        multiple: false
-
-    });
-
-    const blob = Array.isArray(output)
-        ? output[0]
-        : output;
-
-    if (!(blob instanceof Blob) || blob.size === 0) {
-
-        throw new Error("Invalid conversion output.");
-
-    }
-
-    return blob;
-
+.header-inner {
+    max-width: 900px;
+    margin: auto;
 }
 
-/* =========================================
-   MAIN CONVERSION
-========================================= */
+header h1 {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 7px;
+}
 
-convertBtn.addEventListener("click", async () => {
+header p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
 
-    if (isConverting) return;
+/* LANGUAGE SWITCHER */
 
-    if (!selectedFiles.length) {
+.languages {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
 
-        showStatus("error", t("empty"));
-        return;
+.lang-btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
 
-    }
+.lang-btn:hover {
+    background: #334155;
+}
 
-    if (
-        typeof window.heic2any !== "function" ||
-        typeof window.JSZip !== "function"
-    ) {
+.lang-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+}
 
-        showStatus("error", t("noLibraries"));
-        return;
+/* MAIN */
 
-    }
+main {
+    width: 100%;
+    padding: 35px 15px;
+}
 
-    isConverting = true;
+.converter-card {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(15, 23, 42, .08);
+}
 
-    convertBtn.disabled = true;
+.card-heading {
+    text-align: center;
+    margin-bottom: 23px;
+}
 
-    convertBtn.textContent = t("working");
+.card-heading h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
 
-    progressWrap.style.display = "block";
+.card-heading p {
+    font-size: 13px;
+    color: var(--muted);
+}
 
-    progressBar.style.width = "0%";
+/* DROPZONE */
 
-    hideStatus();
+.dropzone {
+    background: #eff6ff;
+    border: 2px dashed #3b82f6;
+    border-radius: 14px;
+    min-height: 205px;
+    padding: 28px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
+}
 
-    const mimeType = formatSelect.value;
+.dropzone:hover,
+.dropzone.dragover {
+    background: #dbeafe;
+    border-color: #1d4ed8;
+}
 
-    const extension =
-        mimeType === "image/jpeg" ? "jpg" : "png";
+.folder-icon {
+    font-size: 43px;
+    margin-bottom: 12px;
+}
 
-    const quality =
-        Number(qualityInput.value) / 100;
+.dropzone h3 {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #1e40af;
+    margin-bottom: 7px;
+}
 
-    const total = selectedFiles.length;
+.dropzone p {
+    font-size: 12px;
+    color: #64748b;
+}
 
-    const successful = [];
-    const errors = [];
+#fileInput {
+    display: none;
+}
 
-    const usedNames = new Set();
+/* FILE STATUS */
 
-    try {
+.status {
+    display: none;
+    margin-top: 17px;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
 
-        for (let i = 0; i < total; i++) {
+.status.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
 
-            const file = selectedFiles[i];
+.status.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
 
-            progressText.textContent =
-                t("converting")
-                .replace("{current}", i + 1)
-                .replace("{total}", total);
+.status.info {
+    display: block;
+    background: #eff6ff;
+    color: #1e40af;
+}
 
-            try {
-
-                const convertedBlob = await convertFile(
-                    file,
-                    mimeType,
-                    quality
-                );
-
-                const originalName = file.name
-                    .replace(/\.(heic|heif)$/i, "");
+.file-list {
+    display: none;
+    margin-top: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    max-height: 180px;
+    overflow-y: auto;
+    padding: 10px;
+}
