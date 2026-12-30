@@ -1,573 +1,476 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
 
-<title>Free SEPA QR Code Generator | GiroCode Maker Online</title>
+<title>DigitalBoost Pro - Free European SEPA & GiroCode QR Generator</title>
 
-<meta name="description" content="Create free, bank-compatible SEPA QR codes and GiroCodes online. Generate EPC069-12 payment QR codes instantly. No signup, no fees, and private browser-based generation.">
+<meta name="description" content="Create free European SEPA payment QR codes and GiroCodes. Validate IBAN, generate EPC-compatible QR codes, and download high-resolution PNG payment slips.">
+<meta name="keywords" content="SEPA QR Generator, GiroCode erstellen, SEPA QR Code, EPC069-12, IBAN Validator, European Payment QR">
 
-<meta name="keywords" content="Free SEPA QR Code Generator, GiroCode erstellen kostenlos, SEPA QR Code Generator kostenlos, Überweisung QR Code erstellen, Générateur QR Code SEPA gratuit, Generador código QR SEPA gratis, Generatore codice QR SEPA gratuito, SEPA QR code maken gratis, IBAN QR code generator">
+<!-- MONETAG MULTITAG SCRIPT HERE -->
 
-<meta name="author" content="DigitalBoost Pro">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#17243b">
-
-<link rel="canonical" href="https://digitalboostpro7-maker.github.io/sepa-qr.html">
-
-<meta name="google-site-verification" content="iVjalkXLvBYutIu_K0eG2R_uotiroyV3b9hk2oXOibk">
-
-<link rel="alternate" hreflang="en" href="https://digitalboostpro7-maker.github.io/sepa-qr.html">
-<link rel="alternate" hreflang="de" href="https://digitalboostpro7-maker.github.io/sepa-qr.html">
-<link rel="alternate" hreflang="fr" href="https://digitalboostpro7-maker.github.io/sepa-qr.html">
-<link rel="alternate" hreflang="es" href="https://digitalboostpro7-maker.github.io/sepa-qr.html">
-<link rel="alternate" hreflang="it" href="https://digitalboostpro7-maker.github.io/sepa-qr.html">
-<link rel="alternate" hreflang="nl" href="https://digitalboostpro7-maker.github.io/sepa-qr.html">
-<link rel="alternate" hreflang="x-default" href="https://digitalboostpro7-maker.github.io/sepa-qr.html">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Free SEPA QR Code Generator | DigitalBoost Pro">
-<meta property="og:description" content="Generate free EPC069-12 SEPA payment QR codes. No signup required.">
-<meta property="og:url" content="https://digitalboostpro7-maker.github.io/sepa-qr.html">
-
-<!--
-QR CODE LIBRARY:
-qrcode-generator 2.0.4
-Copyright (c) 2009 Kazuhiko Arase
-MIT License
-https://github.com/kazuhikoarase/qrcode-generator
-
-The QR library is loaded from a pinned CDN version.
-Payment information is encoded locally in the browser and is not sent to the library provider.
--->
-
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"></script>
-<script src="https://quge5.com" data-zone="316750" async data-cfasync="false"></script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Free SEPA QR Code & GiroCode Generator",
-  "url": "https://digitalboostpro7-maker.github.io/sepa-qr.html",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires JavaScript and a modern browser",
-  "description": "Free online SEPA QR Code generator supporting EPC069-12 GiroCode payment information.",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "EUR"
-  },
-  "inLanguage": ["en", "de", "fr", "es", "it", "nl"]
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is a SEPA QR Code?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A SEPA QR Code is a standardized payment QR code containing European bank transfer information, such as the beneficiary, IBAN, amount and payment reference."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is this SEPA QR Code generator free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The generator is free to use and does not require registration."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Are my IBAN and banking details private?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Payment information is processed locally in your browser. It is not submitted to this website's server."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I download my SEPA QR Code?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. You can download the generated QR code as a PNG image."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which countries are supported?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The generator supports valid European IBANs and is designed for SEPA payments, including Germany, Austria, France, Spain, Italy, Netherlands and Belgium."
-      }
-    }
-  ]
-}
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
 :root {
-    --primary: #2457d6;
-    --primary-dark: #1943ad;
-    --green: #14965b;
-    --green-dark: #087443;
-    --navy: #17243b;
-    --text: #243247;
-    --muted: #718096;
-    --border: #e2e8f0;
-    --background: #f3f6fb;
-    --white: #ffffff;
-    --shadow: 0 12px 35px rgba(20,35,65,.07);
+  --navy:#0f172a;
+  --blue:#2563eb;
+  --green:#10b981;
+  --bg:#f1f5f9;
+  --text:#1e293b;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --white:#ffffff;
+  --red:#dc2626;
 }
 
 * {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 body {
-    margin: 0;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.6;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
 }
 
 header {
-    background: var(--navy);
-    color: white;
-    padding: 20px 5%;
+  background:var(--navy);
+  color:white;
+  padding:20px 16px 28px;
 }
 
 .header-inner {
-    max-width: 1180px;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
+  max-width:1100px;
+  margin:auto;
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
 }
 
-.brand-icon {
-    width: 43px;
-    height: 43px;
-    background: var(--primary);
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    font-size: 23px;
+.logo {
+  font-size:25px;
+  font-weight:850;
+  letter-spacing:-1px;
 }
 
-.brand h1 {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 750;
-    letter-spacing: -.5px;
+.logo span {
+  color:var(--green);
 }
 
-.brand small {
-    display: block;
-    color: #aab8d0;
-    font-size: 11px;
-    letter-spacing: 1px;
-}
-
-.languages {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-}
-
-.lang-btn {
-    background: rgba(255,255,255,.08);
-    color: #dce5f5;
-    border: 1px solid rgba(255,255,255,.16);
-    border-radius: 30px;
-    padding: 7px 12px;
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 12px;
-}
-
-.lang-btn:hover,
-.lang-btn.active {
-    background: var(--primary);
-    color: white;
-    border-color: var(--primary);
+.language {
+  padding:9px 12px;
+  border-radius:8px;
+  background:#1e293b;
+  color:white;
+  border:1px solid #475569;
+  font-size:14px;
+  cursor:pointer;
 }
 
 .hero {
-    background: var(--navy);
-    color: white;
-    text-align: center;
-    padding: 48px 20px 65px;
+  margin-top:30px;
+  max-width:750px;
 }
 
-.hero h2 {
-    font-size: clamp(27px, 4vw, 43px);
-    line-height: 1.2;
-    margin: 0 0 14px;
-    letter-spacing: -1px;
+.hero h1 {
+  font-size:clamp(25px,5vw,38px);
+  line-height:1.2;
+  margin-bottom:12px;
 }
 
 .hero p {
-    max-width: 650px;
-    margin: auto;
-    color: #c1cee2;
-    font-size: 16px;
+  color:#cbd5e1;
+  font-size:15px;
 }
 
-.container {
-    max-width: 1180px;
-    padding: 0 20px;
-    margin: -35px auto 60px;
-    position: relative;
+main {
+  max-width:1100px;
+  margin:30px auto;
+  padding:0 16px;
 }
 
 .privacy {
-    background: #e5f7ed;
-    color: #087443;
-    border: 1px solid #b9e9ce;
-    padding: 13px 18px;
-    border-radius: 11px;
-    margin-bottom: 22px;
-    font-size: 14px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  background:#ecfdf5;
+  border:1px solid #a7f3d0;
+  color:#065f46;
+  border-radius:12px;
+  padding:15px;
+  margin-bottom:24px;
+  font-size:13px;
 }
 
-.main-grid {
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    gap: 24px;
-    align-items: start;
+.privacy strong {
+  display:block;
+  font-size:14px;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:24px;
+  align-items:start;
 }
 
 .card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 17px;
-    padding: 27px;
-    box-shadow: var(--shadow);
+  background:white;
+  padding:24px;
+  border-radius:16px;
+  border:1px solid var(--border);
+  box-shadow:0 5px 20px rgba(15,23,42,.045);
 }
 
-.card-title {
-    font-size: 21px;
-    font-weight: 750;
-    margin: 0 0 7px;
-    color: var(--navy);
+.card h2 {
+  font-size:21px;
+  margin-bottom:6px;
+  color:var(--navy);
 }
 
-.card-subtitle {
-    color: var(--muted);
-    font-size: 13px;
-    margin: 0 0 25px;
+.subtitle {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:22px;
 }
 
-.form-group {
-    margin-bottom: 19px;
+.field {
+  margin-bottom:19px;
 }
 
 label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 7px;
-    color: #334155;
+  display:block;
+  font-size:14px;
+  font-weight:700;
+  margin-bottom:7px;
 }
 
 .required {
-    color: #e14b4b;
+  color:var(--red);
 }
 
-input,
-textarea {
-    display: block;
-    width: 100%;
-    padding: 13px 14px;
-    border: 1px solid #dce3ed;
-    border-radius: 9px;
-    font-size: 14px;
-    font-family: inherit;
-    outline: none;
-    background: #fbfcfe;
-    color: var(--text);
-    transition: .2s;
+input {
+  width:100%;
+  padding:13px 14px;
+  border:1px solid #cbd5e1;
+  border-radius:9px;
+  font-size:15px;
+  outline:none;
+  color:var(--text);
+  background:white;
+  transition:.2s;
 }
 
-input:focus,
-textarea:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(36,87,214,.1);
-    background: white;
+input:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(37,99,235,.1);
 }
 
-input::placeholder,
-textarea::placeholder {
-    color: #a4afbf;
+input.valid {
+  border-color:var(--green);
 }
 
-textarea {
-    resize: vertical;
-    min-height: 85px;
+input.invalid {
+  border-color:var(--red);
 }
 
-.input-hint {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 5px;
+.hint {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px;
 }
 
-.amount-wrap {
-    position: relative;
+.validation {
+  font-size:12px;
+  margin-top:6px;
+  font-weight:650;
+  min-height:17px;
 }
 
-.amount-wrap span {
-    position: absolute;
-    left: 14px;
-    top: 12px;
-    color: #64748b;
-    font-weight: 700;
+.validation.good {
+  color:#059669;
 }
 
-.amount-wrap input {
-    padding-left: 37px;
+.validation.bad {
+  color:var(--red);
+}
+
+.counter {
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px;
 }
 
 .btn {
-    width: 100%;
-    padding: 14px 18px;
-    border: none;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 750;
-    cursor: pointer;
-    transition: .2s;
-    font-family: inherit;
+  border:0;
+  border-radius:9px;
+  padding:13px 16px;
+  font-size:14px;
+  font-weight:750;
+  cursor:pointer;
+  transition:.2s;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+}
+
+.btn:hover {
+  filter:brightness(.94);
+  transform:translateY(-1px);
 }
 
 .btn:disabled {
-    opacity: .45;
-    cursor: not-allowed;
+  opacity:.5;
+  cursor:not-allowed;
+  transform:none;
 }
 
-.btn-primary {
-    background: var(--primary);
-    color: white;
+.primary {
+  background:var(--blue);
+  color:white;
+  width:100%;
+  font-size:16px;
+  padding:15px;
 }
 
-.btn-primary:hover:not(:disabled) {
-    background: var(--primary-dark);
-    transform: translateY(-1px);
+.sample {
+  background:#eff6ff;
+  color:#1d4ed8;
+  border:1px solid #bfdbfe;
+  width:100%;
+  margin-bottom:22px;
 }
 
-.btn-green {
-    background: var(--green);
-    color: white;
+.result {
+  display:none;
+  margin-top:20px;
 }
 
-.btn-green:hover:not(:disabled) {
-    background: var(--green-dark);
-    transform: translateY(-1px);
+.result.show {
+  display:block;
 }
 
-.preview-card {
-    text-align: center;
-    position: sticky;
-    top: 20px;
+.result-heading {
+  color:var(--green);
+  font-weight:800;
+  font-size:17px;
+  margin-bottom:15px;
 }
 
-.qr-container {
-    background: #f8fafc;
-    border: 1px dashed #cbd5e1;
-    border-radius: 13px;
-    padding: 22px;
-    min-height: 290px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 22px 0;
+.qr-wrap {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:280px;
+  overflow:hidden;
 }
 
-#qrCanvas {
-    display: none;
-    max-width: 100%;
-    height: auto;
-    background: white;
-    border-radius: 4px;
+#qrcode canvas,
+#qrcode img {
+  max-width:100%;
+  height:auto;
+  display:block;
 }
 
-.qr-placeholder {
-    color: #94a3b8;
-    font-size: 14px;
+.summary {
+  background:#f8fafc;
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:12px;
+  margin-top:17px;
 }
 
-.qr-placeholder .qr-icon {
-    font-size: 60px;
-    display: block;
-    margin-bottom: 10px;
+.summary h3 {
+  font-size:16px;
+  margin-bottom:12px;
 }
 
-.download-info {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 12px;
+.summary-row {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:8px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
 }
 
-.status {
-    display: none;
-    padding: 11px 13px;
-    border-radius: 9px;
-    margin-bottom: 16px;
-    font-size: 13px;
-    text-align: left;
+.summary-row:last-child {
+  border:0;
 }
 
-.status.error {
-    background: #fef0f0;
-    color: #b42323;
-    display: block;
+.summary-row span:first-child {
+  color:var(--muted);
 }
 
-.status.success {
-    background: #e7f8ef;
-    color: #087443;
-    display: block;
+.summary-row strong {
+  text-align:right;
+  overflow-wrap:anywhere;
 }
 
-.content-section {
-    margin-top: 35px;
-    background: white;
-    padding: 32px;
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
+.actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:16px;
 }
 
-.content-section h2 {
-    font-size: 25px;
-    color: var(--navy);
-    margin: 0 0 14px;
+.download {
+  background:var(--green);
+  color:white;
 }
 
-.content-section h3 {
-    color: var(--navy);
-    font-size: 18px;
-    margin-top: 25px;
+.print {
+  background:var(--navy);
+  color:white;
 }
 
-.content-section p {
-    color: #64748b;
-    font-size: 14px;
+.ad-placeholder {
+  margin-top:14px;
+  min-height:55px;
+  padding:12px;
+  border:1px dashed #cbd5e1;
+  border-radius:9px;
+  text-align:center;
+  color:#94a3b8;
+  font-size:11px;
 }
 
-.seo-language {
-    padding: 17px 0;
-    border-bottom: 1px solid var(--border);
+.message {
+  padding:12px;
+  border-radius:8px;
+  margin-top:12px;
+  font-size:13px;
+  display:none;
 }
 
-.seo-language:last-child {
-    border-bottom: none;
+.message.error {
+  display:block;
+  background:#fef2f2;
+  color:#991b1b;
+  border:1px solid #fecaca;
 }
 
-.seo-language h3 {
-    margin-top: 0;
+.message.success {
+  display:block;
+  background:#ecfdf5;
+  color:#065f46;
+  border:1px solid #a7f3d0;
 }
 
-.faq-item {
-    border-bottom: 1px solid var(--border);
-    padding: 17px 0;
+.seo {
+  margin-top:28px;
 }
 
-.faq-item:last-child {
-    border-bottom: none;
+.seo h2 {
+  font-size:23px;
+  margin-bottom:12px;
+  color:var(--navy);
 }
 
-.faq-item h3 {
-    font-size: 15px;
-    margin: 0 0 7px;
+.seo h3 {
+  font-size:17px;
+  margin:20px 0 7px;
 }
 
-.faq-item p {
-    margin: 0;
+.seo p {
+  color:#475569;
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+.faq {
+  border-bottom:1px solid var(--border);
+  padding:15px 0;
+}
+
+.faq h3 {
+  margin:0 0 7px;
+  font-size:15px;
 }
 
 footer {
-    background: var(--navy);
-    color: #aebbd0;
-    padding: 30px 20px;
-    text-align: center;
-    font-size: 12px;
+  background:var(--navy);
+  color:#cbd5e1;
+  padding:25px 16px;
+  text-align:center;
+  font-size:12px;
+  margin-top:40px;
 }
 
-footer a {
-    color: white;
+footer strong {
+  color:white;
 }
 
-@media(max-width:850px) {
-    .main-grid {
-        grid-template-columns: 1fr;
-    }
+@media(max-width:760px) {
+  .layout {
+    grid-template-columns:1fr;
+  }
 
-    .preview-card {
-        position: static;
-    }
+  .card {
+    padding:19px;
+  }
 
-    .container {
-        margin-top: -30px;
-    }
+  .actions {
+    grid-template-columns:1fr;
+  }
+
+  .hero {
+    margin-top:23px;
+  }
 }
 
-@media(max-width:550px) {
-    header {
-        padding: 17px 15px;
-    }
+@media print {
+  body {
+    background:white;
+  }
 
-    .header-inner {
-        justify-content: center;
-    }
+  header,.privacy,.form-card,.seo,footer,
+  .actions,.ad-placeholder,.result-heading {
+    display:none!important;
+  }
 
-    .brand {
-        width: 100%;
-        justify-content: center;
-    }
+  main {
+    margin:0;
+    padding:0;
+  }
 
-    .languages {
-        justify-content: center;
-    }
+  .layout {
+    display:block;
+  }
 
-    .hero {
-        padding: 38px 17px 55px;
-    }
+  .result {
+    display:block!important;
+    margin:0;
+  }
 
-    .card,
-    .content-section {
-        padding: 21px 17px;
-    }
+  .card {
+    border:0;
+    box-shadow:none;
+  }
 
-    .qr-container {
-        min-height: 250px;
-    }
+  .qr-wrap {
+    border:0;
+  }
 }
 </style>
 </head>
@@ -575,1344 +478,1596 @@ footer a {
 <body>
 
 <header>
-    <div class="header-inner">
+  <div class="header-inner">
+    <div class="topbar">
+      <div class="logo">DigitalBoost <span>Pro</span></div>
 
-        <div class="brand">
-            <div class="brand-icon">▦</div>
-            <div>
-                <h1>DigitalBoost Pro</h1>
-                <small>FREE FINANCIAL TOOLS</small>
-            </div>
-        </div>
-
-        <nav class="languages" aria-label="Select language">
-            <button class="lang-btn" data-lang="en">EN</button>
-            <button class="lang-btn" data-lang="de">DE</button>
-            <button class="lang-btn" data-lang="fr">FR</button>
-            <button class="lang-btn" data-lang="es">ES</button>
-            <button class="lang-btn" data-lang="it">IT</button>
-            <button class="lang-btn" data-lang="nl">NL</button>
-        </nav>
-
+      <select class="language" id="language" aria-label="Select language">
+        <option value="en">🇬🇧 English (EN)</option>
+        <option value="de">🇩🇪 Deutsch (DE)</option>
+        <option value="fr">🇫🇷 Français (FR)</option>
+        <option value="es">🇪🇸 Español (ES)</option>
+        <option value="it">🇮🇹 Italiano (IT)</option>
+        <option value="nl">🇳🇱 Nederlands (NL)</option>
+        <option value="pt">🇵🇹 Português (PT)</option>
+        <option value="pl">🇵🇱 Polski (PL)</option>
+        <option value="sv">🇸🇪 Svenska (SV)</option>
+        <option value="fi">🇫🇮 Suomi (FI)</option>
+      </select>
     </div>
+
+    <div class="hero">
+      <h1 id="heroTitle">Free European SEPA & GiroCode QR Generator</h1>
+      <p id="heroDesc">Create professional SEPA payment QR codes instantly. Validate your IBAN and download your payment slip.</p>
+    </div>
+  </div>
 </header>
 
-<section class="hero">
-    <h2 data-i18n="heroTitle">Free SEPA QR Code Generator</h2>
-    <p data-i18n="heroDesc">
-        Create professional, bank-compatible SEPA payment QR codes instantly. No signup, no fees.
+<main>
+
+  <div class="privacy">
+    <span style="font-size:25px">🛡️</span>
+    <div>
+      <strong id="privacyTitle">100% Private & GDPR Compliant</strong>
+      <span id="privacyText">All IBAN data is processed locally in your browser. Zero server uploads.</span>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <section class="card form-card">
+
+      <h2 id="formTitle">Payment Details</h2>
+      <p class="subtitle" id="formDesc">Enter the beneficiary's European bank details.</p>
+
+      <button class="btn sample" id="sampleBtn" type="button">
+        🇩🇪 Fill Sample German IBAN
+      </button>
+
+      <div class="field">
+        <label for="beneficiary" id="nameLabel">Beneficiary Name <span class="required">*</span></label>
+        <input id="beneficiary" type="text" maxlength="70" autocomplete="off" placeholder="e.g. Max Mustermann">
+        <div class="validation" id="nameStatus"></div>
+      </div>
+
+      <div class="field">
+        <label for="iban" id="ibanLabel">European IBAN <span class="required">*</span></label>
+        <input id="iban" type="text" maxlength="42" autocomplete="off" placeholder="DE89 3704 0044 0532 0130 00">
+        <div class="validation" id="ibanStatus"></div>
+        <div class="hint" id="ibanHint">Spaces are added automatically. IBAN checksum is validated locally.</div>
+      </div>
+
+      <div class="field">
+        <label for="bic" id="bicLabel">BIC / SWIFT Code (Optional)</label>
+        <input id="bic" type="text" maxlength="11" autocomplete="off" placeholder="e.g. COBADEFFXXX">
+        <div class="validation" id="bicStatus"></div>
+      </div>
+
+      <div class="field">
+        <label for="amount" id="amountLabel">Amount in EUR (€) (Optional)</label>
+        <input id="amount" type="text" inputmode="decimal" placeholder="e.g. 50.00">
+        <div class="validation" id="amountStatus"></div>
+        <div class="hint" id="amountHint">Minimum €0.01 - Maximum €999,999,999.99</div>
+      </div>
+
+      <div class="field">
+        <label for="purpose" id="purposeLabel">Purpose Code (Optional)</label>
+        <input id="purpose" type="text" maxlength="4" placeholder="e.g. GDDS">
+        <div class="validation" id="purposeStatus"></div>
+      </div>
+
+      <div class="field">
+        <label for="reference" id="referenceLabel">Remittance / Invoice Reference (Optional)</label>
+        <input id="reference" type="text" maxlength="140" placeholder="e.g. Invoice 2026-001">
+        <div class="counter">
+          <span id="referenceHint">Payment reference / invoice description</span>
+          <span><b id="charCount">0</b> / 140</span>
+        </div>
+      </div>
+
+      <button class="btn primary" id="generateBtn" type="button">
+        ✨ Generate SEPA QR Code
+      </button>
+
+      <div id="message" class="message" role="alert"></div>
+
+    </section>
+
+    <section class="card">
+
+      <h2 id="previewTitle">QR Code Preview</h2>
+      <p class="subtitle" id="previewDesc">Your payment QR code will appear here.</p>
+
+      <div class="result" id="result">
+
+        <div class="result-heading" id="resultHeading">✓ QR Code Successfully Generated</div>
+
+        <div class="qr-wrap">
+          <div id="qrcode"></div>
+        </div>
+
+        <div class="summary">
+          <h3 id="summaryTitle">Payment Summary</h3>
+
+          <div class="summary-row">
+            <span id="sumNameLabel">Beneficiary</span>
+            <strong id="sumName">-</strong>
+          </div>
+
+          <div class="summary-row">
+            <span id="sumIbanLabel">IBAN</span>
+            <strong id="sumIban">-</strong>
+          </div>
+
+          <div class="summary-row">
+            <span id="sumAmountLabel">Amount</span>
+            <strong id="sumAmount">-</strong>
+          </div>
+
+          <div class="summary-row">
+            <span id="sumBicLabel">BIC</span>
+            <strong id="sumBic">-</strong>
+          </div>
+
+          <div class="summary-row">
+            <span id="sumReferenceLabel">Reference</span>
+            <strong id="sumReference">-</strong>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn download" id="downloadBtn" type="button">
+            ⬇ Download High-Res PNG
+          </button>
+
+          <button class="btn print" id="printBtn" type="button">
+            🖨 Print Payment Slip
+          </button>
+        </div>
+
+        <!-- MONETAG DIRECT LINK BUTTON HERE -->
+
+      </div>
+
+      <div id="emptyState" style="text-align:center;padding:55px 10px;color:#94a3b8">
+        <div style="font-size:65px;margin-bottom:10px">▦</div>
+        <p id="emptyText">Enter your payment details and click Generate to create your QR code.</p>
+      </div>
+
+    </section>
+
+  </div>
+
+  <section class="card seo">
+    <h2 id="seoTitle">European SEPA QR Code & GiroCode Guide</h2>
+    <p id="seoIntro">
+      A SEPA QR code, also known as a GiroCode, makes European bank transfers easier.
+      It contains standardized payment information that compatible banking applications
+      can read automatically.
     </p>
-</section>
 
-<main class="container">
+    <h3 id="howTitle">How does a SEPA QR Code work?</h3>
+    <p id="howText">
+      The QR code stores the beneficiary's name, IBAN, optional BIC, amount and payment
+      reference using the EPC069-12 format. The payer scans it using a compatible
+      banking app, reviews the details and confirms the transfer.
+    </p>
 
-    <div class="privacy">
-        <span>🛡️</span>
-        <span data-i18n="privacy">
-            100% Private: Generated locally in your browser (GDPR Compliant)
-        </span>
+    <h3 id="banksTitle">Which European banking apps support GiroCode?</h3>
+    <p id="banksText">
+      Compatible QR payment features may be available in applications from Sparkasse,
+      ING, Deutsche Bank, N26, Revolut, BNP Paribas and Santander. Availability depends
+      on the country, bank and specific app version. Always verify payment details
+      before confirming a transfer.
+    </p>
+
+    <h3 id="privateTitle">Is my IBAN data uploaded?</h3>
+    <p id="privateText">
+      No. This tool performs validation and QR generation locally in your browser.
+      Your payment details are not sent to this website's server. The QR library is
+      loaded from a third-party CDN.
+    </p>
+
+    <h3 id="faqTitle">Frequently Asked Questions</h3>
+
+    <div class="faq">
+      <h3 id="faq1q">What is a GiroCode?</h3>
+      <p id="faq1a">A GiroCode is a standardized QR code containing SEPA credit transfer information that compatible banking apps can scan.</p>
     </div>
 
-    <div class="main-grid">
-
-        <!-- PAYMENT FORM -->
-
-        <section class="card">
-
-            <h2 class="card-title" data-i18n="formTitle">
-                Payment Information
-            </h2>
-
-            <p class="card-subtitle" data-i18n="formDesc">
-                Enter your payment details to create a SEPA QR code.
-            </p>
-
-            <div id="status" class="status" role="alert"></div>
-
-            <form id="paymentForm" novalidate>
-
-                <div class="form-group">
-                    <label for="beneficiary">
-                        <span data-i18n="beneficiary">Beneficiary Name</span>
-                        <span class="required">*</span>
-                    </label>
-
-                    <input
-                        type="text"
-                        id="beneficiary"
-                        maxlength="70"
-                        autocomplete="name"
-                        placeholder="John Smith"
-                        required
-                    >
-
-                    <div class="input-hint" data-i18n="beneficiaryHint">
-                        Maximum 70 characters.
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="iban">
-                        IBAN <span class="required">*</span>
-                    </label>
-
-                    <input
-                        type="text"
-                        id="iban"
-                        maxlength="42"
-                        autocomplete="off"
-                        placeholder="DE89370400440532013000"
-                        required
-                    >
-
-                    <div class="input-hint" data-i18n="ibanHint">
-                        Enter a valid European IBAN. Spaces are automatically removed.
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="bic" data-i18n="bic">
-                        BIC / SWIFT (Optional)
-                    </label>
-
-                    <input
-                        type="text"
-                        id="bic"
-                        maxlength="11"
-                        autocomplete="off"
-                        placeholder="COBADEFFXXX"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="amount" data-i18n="amount">
-                        Amount in EUR (€)
-                    </label>
-
-                    <div class="amount-wrap">
-                        <span>€</span>
-                        <input
-                            type="number"
-                            id="amount"
-                            min="0.01"
-                            max="999999999.99"
-                            step="0.01"
-                            placeholder="25.00"
-                        >
-                    </div>
-
-                    <div class="input-hint" data-i18n="amountHint">
-                        Leave empty if the payer should choose the amount.
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="reference" data-i18n="reference">
-                        Payment Reference / Invoice No.
-                    </label>
-
-                    <textarea
-                        id="reference"
-                        maxlength="140"
-                        placeholder="Invoice #2026-001"
-                    ></textarea>
-
-                    <div class="input-hint">
-                        <span data-i18n="referenceHint">
-                            Maximum 140 characters.
-                        </span>
-                        <span id="referenceCount">0 / 140</span>
-                    </div>
-                </div>
-
-                <button
-                    type="submit"
-                    class="btn btn-primary"
-                    id="generateBtn"
-                    data-i18n="generate"
-                >
-                    Generate SEPA QR Code
-                </button>
-
-            </form>
-
-        </section>
-
-        <!-- QR PREVIEW -->
-
-        <section class="card preview-card">
-
-            <h2 class="card-title" data-i18n="previewTitle">
-                Live QR Preview
-            </h2>
-
-            <p class="card-subtitle" data-i18n="previewDesc">
-                Your payment QR code will appear here.
-            </p>
-
-            <div class="qr-container">
-
-                <div class="qr-placeholder" id="qrPlaceholder">
-                    <span class="qr-icon">▦</span>
-                    <span data-i18n="placeholder">
-                        Your QR code will appear here
-                    </span>
-                </div>
-
-                <canvas
-                    id="qrCanvas"
-                    width="500"
-                    height="500"
-                    aria-label="Generated SEPA payment QR code"
-                ></canvas>
-
-            </div>
-
-            <button
-                type="button"
-                class="btn btn-green"
-                id="downloadBtn"
-                disabled
-                data-i18n="download"
-            >
-                Download PNG
-            </button>
-
-            <p class="download-info" data-i18n="downloadInfo">
-                High-resolution PNG · EPC069-12 format
-            </p>
-
-        </section>
-
+    <div class="faq">
+      <h3 id="faq2q">Is the SEPA QR generator free?</h3>
+      <p id="faq2a">Yes. You can create and download your payment QR code without paying a generation fee.</p>
     </div>
 
-    <!-- SEO CONTENT: ENGLISH -->
+    <div class="faq">
+      <h3 id="faq3q">Does the tool validate IBAN numbers?</h3>
+      <p id="faq3a">Yes. It checks the supported country's IBAN length and the international MOD-97 checksum. This does not verify account ownership or whether an account exists.</p>
+    </div>
 
-    <section class="content-section">
+    <div class="faq">
+      <h3 id="faq4q">Can every banking app scan my QR code?</h3>
+      <p id="faq4a">No. The bank must support the EPC SEPA QR format. Support varies between financial institutions and apps.</p>
+    </div>
 
-        <div class="seo-language" lang="en">
+    <div class="faq">
+      <h3 id="faq5q">Is a QR code itself a completed payment?</h3>
+      <p id="faq5a">No. It only prepares payment information. The payer must review and authorize the transfer through their bank.</p>
+    </div>
 
-            <h2>Free SEPA QR Code Generator – Create GiroCode Online</h2>
-
-            <p>
-                Welcome to the free SEPA QR Code Generator by DigitalBoost Pro.
-                Create professional European bank transfer QR codes using the
-                EPC069-12 standard. Our online tool makes it easy to create a
-                payment QR code containing your beneficiary name, IBAN, optional
-                BIC, payment amount and invoice reference.
-            </p>
-
-            <h3>Free EPC QR Code Maker Without Signup</h3>
-
-            <p>
-                This free SEPA QR code generator is designed for individuals,
-                freelancers, businesses and organizations across Europe.
-                Generate an IBAN QR code generator output without registration
-                or subscription fees. Download your QR code as a PNG image and
-                share it with customers or payment recipients.
-            </p>
-
-            <h3>How to Create a SEPA Payment QR Code</h3>
-
-            <p>
-                Enter the beneficiary name and valid IBAN, optionally provide
-                a BIC and payment amount, and add an invoice reference if needed.
-                Click Generate SEPA QR Code to create your payment code.
-                Download the image and use a compatible banking application
-                to scan and review the payment information.
-            </p>
-
-        </div>
-
-        <!-- GERMAN -->
-
-        <div class="seo-language" lang="de">
-
-            <h2>GiroCode erstellen kostenlos – SEPA QR Code Generator</h2>
-
-            <p>
-                Mit unserem kostenlosen SEPA QR Code Generator können Sie
-                einen GiroCode erstellen kostenlos und ohne Registrierung.
-                Erstellen Sie einen Überweisung QR Code mit IBAN, Empfänger,
-                optionalem BIC und Rechnungsnummer.
-            </p>
-
-            <h3>Überweisung QR Code erstellen</h3>
-
-            <p>
-                Der Generator eignet sich für Privatpersonen, Selbstständige
-                und Unternehmen in Deutschland und Österreich. Geben Sie Ihre
-                Zahlungsinformationen ein und erstellen Sie einen QR-Code
-                nach dem EPC069-12-Standard. Der Download erfolgt als PNG-Datei.
-            </p>
-
-        </div>
-
-        <!-- FRENCH -->
-
-        <div class="seo-language" lang="fr">
-
-            <h2>Générateur QR Code SEPA gratuit</h2>
-
-            <p>
-                Utilisez notre générateur QR Code SEPA gratuit pour créer
-                facilement un QR code de virement bancaire. Ajoutez le nom
-                du bénéficiaire, l'IBAN, le montant et la référence du paiement.
-            </p>
-
-            <h3>Créer QR code virement bancaire</h3>
-
-            <p>
-                Notre outil est conçu pour les particuliers, les professionnels
-                et les entreprises en France et en Belgique. Générez un code
-                compatible avec le format EPC069-12 et téléchargez votre QR
-                code au format PNG.
-            </p>
-
-        </div>
-
-        <!-- SPANISH -->
-
-        <div class="seo-language" lang="es">
-
-            <h2>Generador código QR SEPA gratis</h2>
-
-            <p>
-                Crea códigos QR de pago SEPA de forma gratuita con nuestro
-                generador código QR SEPA gratis. Introduce el nombre del
-                beneficiario, el IBAN, el importe y la referencia de pago.
-            </p>
-
-            <h3>Código QR para transferencias bancarias</h3>
-
-            <p>
-                La herramienta permite generar códigos QR bancarios para
-                transferencias europeas utilizando el estándar EPC069-12.
-                Descarga tu código QR como imagen PNG y compártelo fácilmente.
-            </p>
-
-        </div>
-
-        <!-- ITALIAN -->
-
-        <div class="seo-language" lang="it">
-
-            <h2>Generatore codice QR SEPA gratuito</h2>
-
-            <p>
-                Crea facilmente un codice QR per i bonifici bancari europei
-                con il nostro generatore codice QR SEPA gratuito. Inserisci
-                il beneficiario, l'IBAN, l'importo e la causale del pagamento.
-            </p>
-
-            <h3>Genera QR Code per bonifici bancari</h3>
-
-            <p>
-                Il nostro strumento supporta il formato EPC069-12 ed è
-                adatto a privati, professionisti e aziende. Puoi scaricare
-                il codice QR in formato PNG senza registrazione.
-            </p>
-
-        </div>
-
-        <!-- DUTCH -->
-
-        <div class="seo-language" lang="nl">
-
-            <h2>SEPA QR code maken gratis – Betaal QR code generator</h2>
-
-            <p>
-                Met onze gratis SEPA QR code generator kun je eenvoudig een
-                betaal QR code maken. Vul de naam van de begunstigde, het IBAN,
-                het bedrag en de betalingsreferentie in.
-            </p>
-
-            <h3>Gratis SEPA QR code generator</h3>
-
-            <p>
-                De tool is geschikt voor gebruikers en bedrijven in Nederland
-                en België. Genereer een bankoverschrijving QR-code volgens de
-                EPC069-12-standaard en download deze als PNG-bestand.
-            </p>
-
-        </div>
-
-    </section>
-
-    <!-- FAQ -->
-
-    <section class="content-section">
-
-        <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
-
-        <div class="faq-item">
-            <h3 data-i18n="faq1q">What is a SEPA QR Code?</h3>
-            <p data-i18n="faq1a">
-                A SEPA QR Code contains standardized bank transfer information
-                that compatible banking applications can scan and interpret.
-            </p>
-        </div>
-
-        <div class="faq-item">
-            <h3 data-i18n="faq2q">Is this tool free?</h3>
-            <p data-i18n="faq2a">
-                Yes. You can generate and download SEPA QR codes without paying
-                or registering.
-            </p>
-        </div>
-
-        <div class="faq-item">
-            <h3 data-i18n="faq3q">Is my IBAN private?</h3>
-            <p data-i18n="faq3a">
-                Your payment information is processed locally in your browser.
-                It is not submitted to our server.
-            </p>
-        </div>
-
-        <div class="faq-item">
-            <h3 data-i18n="faq4q">Can I download my QR code?</h3>
-            <p data-i18n="faq4a">
-                Yes. You can download a high-resolution PNG image.
-            </p>
-        </div>
-
-        <div class="faq-item">
-            <h3 data-i18n="faq5q">Which countries are supported?</h3>
-            <p data-i18n="faq5a">
-                The tool supports valid European IBANs for SEPA-compatible
-                bank transfers.
-            </p>
-        </div>
-
-    </section>
+  </section>
 
 </main>
 
 <footer>
-    <p>
-        © <span id="year"></span> DigitalBoost Pro.
-        <span data-i18n="footer">Free SEPA QR Code Generator.</span>
-    </p>
-
-    <p data-i18n="disclaimer">
-        Always verify payment information with your bank before confirming a transfer.
-    </p>
+  <strong>DigitalBoost Pro</strong>
+  <p id="footerText">Free European SEPA & GiroCode QR Generator</p>
+  <p style="margin-top:8px">© 2026 DigitalBoost Pro. All rights reserved.</p>
+  <p style="margin-top:8px">Independent tool. Not affiliated with any bank or the European Payments Council.</p>
 </footer>
 
 <script>
 "use strict";
 
-/* =========================================
-   TRANSLATIONS
-========================================= */
+/* ==========================================
+   TRANSLATIONS - 10 LANGUAGES
+========================================== */
 
 const translations = {
 
-en: {
-    heroTitle: "Free SEPA QR Code Generator",
-    heroDesc: "Create professional, bank-compatible SEPA payment QR codes instantly. No signup, no fees.",
-    privacy: "100% Private: Generated locally in your browser (GDPR Compliant)",
-    formTitle: "Payment Information",
-    formDesc: "Enter your payment details to create a SEPA QR code.",
-    beneficiary: "Beneficiary Name",
-    beneficiaryHint: "Maximum 70 characters.",
-    ibanHint: "Enter a valid European IBAN. Spaces are automatically removed.",
-    bic: "BIC / SWIFT (Optional)",
-    amount: "Amount in EUR (€)",
-    amountHint: "Leave empty if the payer should choose the amount.",
-    reference: "Payment Reference / Invoice No.",
-    referenceHint: "Maximum 140 characters.",
-    generate: "Generate SEPA QR Code",
-    previewTitle: "Live QR Preview",
-    previewDesc: "Your payment QR code will appear here.",
-    placeholder: "Your QR code will appear here",
-    download: "Download PNG",
-    downloadInfo: "High-resolution PNG · EPC069-12 format",
-    faqTitle: "Frequently Asked Questions",
-    faq1q: "What is a SEPA QR Code?",
-    faq1a: "A SEPA QR Code contains standardized bank transfer information that compatible banking applications can scan and interpret.",
-    faq2q: "Is this tool free?",
-    faq2a: "Yes. You can generate and download SEPA QR codes without paying or registering.",
-    faq3q: "Is my IBAN private?",
-    faq3a: "Your payment information is processed locally in your browser. It is not submitted to our server.",
-    faq4q: "Can I download my QR code?",
-    faq4a: "Yes. You can download a high-resolution PNG image.",
-    faq5q: "Which countries are supported?",
-    faq5a: "The tool supports valid European IBANs for SEPA-compatible bank transfers.",
-    footer: "Free SEPA QR Code Generator.",
-    disclaimer: "Always verify payment information with your bank before confirming a transfer.",
-    errors: {
-        library: "The QR generator library could not load. Check your internet connection and reload the page.",
-        name: "Please enter the beneficiary name.",
-        iban: "Please enter a valid European IBAN.",
-        bic: "Please enter a valid BIC/SWIFT code or leave it empty.",
-        amount: "Please enter a valid amount greater than zero, with no more than two decimal places.",
-        reference: "The payment reference cannot exceed 140 characters.",
-        size: "The payment information is too long for this QR generator.",
-        generic: "Something went wrong while generating the QR code.",
-        canvas: "Your browser does not support canvas."
-    },
-    success: "Your SEPA QR code has been generated successfully."
+en:{
+heroTitle:"Free European SEPA & GiroCode QR Generator",
+heroDesc:"Create professional SEPA payment QR codes instantly. Validate your IBAN and download your payment slip.",
+privacyTitle:"100% Private & GDPR Compliant",
+privacyText:"All IBAN data is processed locally in your browser. Zero server uploads.",
+formTitle:"Payment Details",
+formDesc:"Enter the beneficiary's European bank details.",
+sample:"🇩🇪 Fill Sample German IBAN",
+name:"Beneficiary Name",
+iban:"European IBAN",
+bic:"BIC / SWIFT Code (Optional)",
+amount:"Amount in EUR (€) (Optional)",
+purpose:"Purpose Code (Optional)",
+reference:"Remittance / Invoice Reference (Optional)",
+ibanHint:"Spaces are added automatically. IBAN checksum is validated locally.",
+amountHint:"Minimum €0.01 - Maximum €999,999,999.99",
+referenceHint:"Payment reference / invoice description",
+generate:"✨ Generate SEPA QR Code",
+preview:"QR Code Preview",
+previewDesc:"Your payment QR code will appear here.",
+empty:"Enter your payment details and click Generate to create your QR code.",
+success:"✓ QR Code Successfully Generated",
+summary:"Payment Summary",
+beneficiary:"Beneficiary",
+ibanSummary:"IBAN",
+amountSummary:"Amount",
+bicSummary:"BIC",
+referenceSummary:"Reference",
+download:"⬇ Download High-Res PNG",
+print:"🖨 Print Payment Slip",
+seo:"European SEPA QR Code & GiroCode Guide",
+intro:"A SEPA QR code, also known as a GiroCode, makes European bank transfers easier. It contains standardized payment information that compatible banking applications can read automatically.",
+howTitle:"How does a SEPA QR Code work?",
+howText:"The QR code stores the beneficiary's name, IBAN, optional BIC, amount and payment reference using the EPC069-12 format. The payer scans it using a compatible banking app, reviews the details and confirms the transfer.",
+banksTitle:"Which European banking apps support GiroCode?",
+banksText:"Compatible QR payment features may be available in applications from Sparkasse, ING, Deutsche Bank, N26, Revolut, BNP Paribas and Santander. Availability depends on the country, bank and specific app version. Always verify payment details before confirming a transfer.",
+privateTitle:"Is my IBAN data uploaded?",
+privateText:"No. This tool performs validation and QR generation locally in your browser. Your payment details are not sent to this website's server. The QR library is loaded from a third-party CDN.",
+faq:"Frequently Asked Questions",
+faq1q:"What is a GiroCode?",
+faq1a:"A GiroCode is a standardized QR code containing SEPA credit transfer information that compatible banking apps can scan.",
+faq2q:"Is the SEPA QR generator free?",
+faq2a:"Yes. You can create and download your payment QR code without paying a generation fee.",
+faq3q:"Does the tool validate IBAN numbers?",
+faq3a:"Yes. It checks the supported country's IBAN length and the international MOD-97 checksum. This does not verify account ownership or whether an account exists.",
+faq4q:"Can every banking app scan my QR code?",
+faq4a:"No. The bank must support the EPC SEPA QR format. Support varies between financial institutions and apps.",
+faq5q:"Is a QR code itself a completed payment?",
+faq5a:"No. It only prepares payment information. The payer must review and authorize the transfer through their bank.",
+footer:"Free European SEPA & GiroCode QR Generator",
+required:"Please complete all required fields.",
+nameInvalid:"Enter a beneficiary name (maximum 70 characters).",
+ibanInvalid:"Invalid IBAN. Check the country, length and checksum.",
+ibanValid:"✓ Valid IBAN checksum and country length.",
+bicInvalid:"BIC must contain 8 or 11 valid characters.",
+bicValid:"✓ Valid BIC format.",
+amountInvalid:"Enter an amount between €0.01 and €999,999,999.99.",
+amountValid:"✓ Valid EUR amount.",
+purposeInvalid:"Purpose code must contain 4 alphanumeric characters.",
+purposeValid:"✓ Valid purpose code.",
+tooLong:"QR payload exceeds the EPC 331-byte limit.",
+qrError:"Unable to generate QR code. Check the entered information.",
+noLibrary:"QR library could not load. Check your internet connection.",
+downloadError:"Could not create the PNG file. Please try again.",
+sampleLoaded:"German sample details loaded. This is a test IBAN.",
+generated:"QR code generated successfully."
 },
 
-de: {
-    heroTitle: "Kostenloser SEPA QR Code Generator",
-    heroDesc: "Erstellen Sie professionelle SEPA-Zahlungs-QR-Codes. Kostenlos und ohne Registrierung.",
-    privacy: "100 % privat: Lokal im Browser erstellt (DSGVO-konform)",
-    formTitle: "Zahlungsinformationen",
-    formDesc: "Geben Sie Ihre Zahlungsdaten ein.",
-    beneficiary: "Name des Empfängers",
-    beneficiaryHint: "Maximal 70 Zeichen.",
-    ibanHint: "Gültige europäische IBAN eingeben. Leerzeichen werden entfernt.",
-    bic: "BIC / SWIFT (Optional)",
-    amount: "Betrag in EUR (€)",
-    amountHint: "Leer lassen, wenn der Zahler den Betrag auswählen soll.",
-    reference: "Verwendungszweck / Rechnungsnummer",
-    referenceHint: "Maximal 140 Zeichen.",
-    generate: "SEPA QR Code erstellen",
-    previewTitle: "QR-Code Vorschau",
-    previewDesc: "Ihr Zahlungs-QR-Code erscheint hier.",
-    placeholder: "Ihr QR-Code erscheint hier",
-    download: "PNG herunterladen",
-    downloadInfo: "Hochauflösendes PNG · EPC069-12 Format",
-    faqTitle: "Häufig gestellte Fragen",
-    faq1q: "Was ist ein SEPA QR Code?",
-    faq1a: "Ein SEPA QR Code enthält standardisierte Banküberweisungsinformationen, die kompatible Banking-Apps auslesen können.",
-    faq2q: "Ist dieses Tool kostenlos?",
-    faq2a: "Ja. Sie können SEPA QR Codes kostenlos und ohne Registrierung erstellen.",
-    faq3q: "Ist meine IBAN privat?",
-    faq3a: "Ihre Zahlungsdaten werden lokal im Browser verarbeitet und nicht an unseren Server gesendet.",
-    faq4q: "Kann ich meinen QR-Code herunterladen?",
-    faq4a: "Ja. Sie können ein hochauflösendes PNG-Bild herunterladen.",
-    faq5q: "Welche Länder werden unterstützt?",
-    faq5a: "Das Tool unterstützt gültige europäische IBANs für SEPA-Überweisungen.",
-    footer: "Kostenloser SEPA QR Code Generator.",
-    disclaimer: "Überprüfen Sie Ihre Zahlungsinformationen immer bei Ihrer Bank.",
-    errors: {
-        library: "Die QR-Bibliothek konnte nicht geladen werden. Bitte laden Sie die Seite erneut.",
-        name: "Bitte geben Sie den Empfängernamen ein.",
-        iban: "Bitte geben Sie eine gültige europäische IBAN ein.",
-        bic: "Bitte geben Sie einen gültigen BIC/SWIFT-Code ein oder lassen Sie das Feld leer.",
-        amount: "Bitte geben Sie einen gültigen Betrag mit maximal zwei Dezimalstellen ein.",
-        reference: "Der Verwendungszweck darf maximal 140 Zeichen enthalten.",
-        size: "Die Zahlungsinformationen sind zu lang.",
-        generic: "Beim Erstellen des QR-Codes ist ein Fehler aufgetreten.",
-        canvas: "Ihr Browser unterstützt Canvas nicht."
-    },
-    success: "Ihr SEPA QR Code wurde erfolgreich erstellt."
+de:{
+heroTitle:"Kostenloser SEPA- & GiroCode-QR-Generator",
+heroDesc:"Erstellen Sie SEPA-Zahlungs-QR-Codes und laden Sie Ihren Zahlungsschein herunter.",
+privacyTitle:"100 % Privat & DSGVO-konform",
+privacyText:"Alle IBAN-Daten werden lokal im Browser verarbeitet. Keine Server-Uploads.",
+formTitle:"Zahlungsdaten",
+formDesc:"Geben Sie die europäischen Bankdaten des Zahlungsempfängers ein.",
+sample:"🇩🇪 Deutsche Beispiel-IBAN einfügen",
+name:"Name des Zahlungsempfängers",
+iban:"Europäische IBAN",
+bic:"BIC / SWIFT-Code (Optional)",
+amount:"Betrag in EUR (€) (Optional)",
+purpose:"Verwendungszweck-Code (Optional)",
+reference:"Zahlungsreferenz / Rechnungsnummer (Optional)",
+ibanHint:"Leerzeichen werden automatisch eingefügt. Die IBAN-Prüfsumme wird lokal geprüft.",
+amountHint:"Minimum 0,01 € - Maximum 999.999.999,99 €",
+referenceHint:"Zahlungsreferenz / Rechnungsbeschreibung",
+generate:"✨ SEPA-QR-Code erstellen",
+preview:"QR-Code-Vorschau",
+previewDesc:"Ihr Zahlungs-QR-Code wird hier angezeigt.",
+empty:"Geben Sie Ihre Zahlungsdaten ein und klicken Sie auf Erstellen.",
+success:"✓ QR-Code erfolgreich erstellt",
+summary:"Zahlungsübersicht",
+beneficiary:"Empfänger",
+ibanSummary:"IBAN",
+amountSummary:"Betrag",
+bicSummary:"BIC",
+referenceSummary:"Referenz",
+download:"⬇ Hochauflösendes PNG herunterladen",
+print:"🖨 Zahlungsschein drucken",
+seo:"Europäischer SEPA-QR-Code und GiroCode-Leitfaden",
+intro:"Ein SEPA-QR-Code, auch GiroCode genannt, vereinfacht europäische Banküberweisungen. Er enthält standardisierte Zahlungsinformationen.",
+howTitle:"Wie funktioniert ein SEPA-QR-Code?",
+howText:"Der QR-Code enthält Empfängername, IBAN, optionalen BIC, Betrag und Zahlungsreferenz im EPC069-12-Format. Der Zahler scannt den Code mit einer kompatiblen Banking-App und bestätigt die Überweisung.",
+banksTitle:"Welche europäischen Banking-Apps unterstützen GiroCode?",
+banksText:"QR-Zahlungsfunktionen können unter anderem in Apps von Sparkasse, ING, Deutsche Bank, N26, Revolut, BNP Paribas und Santander verfügbar sein. Die Unterstützung hängt von Bank, Land und App-Version ab.",
+privateTitle:"Werden meine IBAN-Daten hochgeladen?",
+privateText:"Nein. Die IBAN-Prüfung und QR-Code-Erstellung erfolgen lokal im Browser. Die QR-Bibliothek wird allerdings über ein externes CDN geladen.",
+faq:"Häufig gestellte Fragen",
+faq1q:"Was ist ein GiroCode?",
+faq1a:"Ein GiroCode ist ein standardisierter QR-Code mit SEPA-Überweisungsdaten, der von kompatiblen Banking-Apps gelesen werden kann.",
+faq2q:"Ist der SEPA-QR-Generator kostenlos?",
+faq2a:"Ja. Sie können Ihren Zahlungs-QR-Code kostenlos erstellen und herunterladen.",
+faq3q:"Prüft das Tool IBAN-Nummern?",
+faq3a:"Ja. Es prüft die IBAN-Länge des Landes und die internationale MOD-97-Prüfsumme. Die Existenz des Kontos wird nicht bestätigt.",
+faq4q:"Kann jede Banking-App meinen QR-Code scannen?",
+faq4a:"Nein. Die Bank-App muss das EPC-SEPA-QR-Format unterstützen.",
+faq5q:"Ist ein QR-Code bereits eine abgeschlossene Zahlung?",
+faq5a:"Nein. Er bereitet nur die Zahlungsinformationen vor. Der Zahler muss die Überweisung selbst bestätigen.",
+footer:"Kostenloser europäischer SEPA- und GiroCode-QR-Generator",
+required:"Bitte füllen Sie alle Pflichtfelder aus.",
+nameInvalid:"Bitte geben Sie einen Empfängernamen ein (maximal 70 Zeichen).",
+ibanInvalid:"Ungültige IBAN. Bitte Land, Länge und Prüfsumme überprüfen.",
+ibanValid:"✓ Gültige IBAN-Prüfsumme und Länderformat.",
+bicInvalid:"BIC muss 8 oder 11 gültige Zeichen enthalten.",
+bicValid:"✓ Gültiges BIC-Format.",
+amountInvalid:"Betrag zwischen 0,01 € und 999.999.999,99 € eingeben.",
+amountValid:"✓ Gültiger EUR-Betrag.",
+purposeInvalid:"Der Verwendungszweck-Code muss 4 alphanumerische Zeichen enthalten.",
+purposeValid:"✓ Gültiger Verwendungszweck-Code.",
+tooLong:"Der QR-Code überschreitet das EPC-Limit von 331 Bytes.",
+qrError:"QR-Code konnte nicht erstellt werden. Bitte Angaben überprüfen.",
+noLibrary:"QR-Bibliothek konnte nicht geladen werden. Internetverbindung überprüfen.",
+downloadError:"PNG-Datei konnte nicht erstellt werden.",
+sampleLoaded:"Deutsche Beispieldaten geladen. Dies ist eine Test-IBAN.",
+generated:"QR-Code erfolgreich erstellt."
 },
 
-fr: {
-    heroTitle: "Générateur QR Code SEPA gratuit",
-    heroDesc: "Créez facilement des QR codes de paiement SEPA. Gratuit et sans inscription.",
-    privacy: "100 % privé : Généré localement dans votre navigateur (conforme au RGPD)",
-    formTitle: "Informations de paiement",
-    formDesc: "Saisissez vos informations de paiement.",
-    beneficiary: "Nom du bénéficiaire",
-    beneficiaryHint: "70 caractères maximum.",
-    ibanHint: "Saisissez un IBAN européen valide. Les espaces sont supprimés.",
-    bic: "BIC / SWIFT (facultatif)",
-    amount: "Montant en EUR (€)",
-    amountHint: "Laissez vide si le payeur doit choisir le montant.",
-    reference: "Référence de paiement / Facture",
-    referenceHint: "140 caractères maximum.",
-    generate: "Générer un QR Code SEPA",
-    previewTitle: "Aperçu du QR Code",
-    previewDesc: "Votre QR code apparaîtra ici.",
-    placeholder: "Votre QR code apparaîtra ici",
-    download: "Télécharger PNG",
-    downloadInfo: "PNG haute résolution · Format EPC069-12",
-    faqTitle: "Questions fréquentes",
-    faq1q: "Qu'est-ce qu'un QR Code SEPA ?",
-    faq1a: "Un QR Code SEPA contient des informations bancaires standardisées pouvant être lues par les applications bancaires compatibles.",
-    faq2q: "Cet outil est-il gratuit ?",
-    faq2a: "Oui. Vous pouvez créer et télécharger des QR codes SEPA gratuitement.",
-    faq3q: "Mon IBAN est-il privé ?",
-    faq3a: "Vos informations de paiement sont traitées localement dans votre navigateur.",
-    faq4q: "Puis-je télécharger mon QR code ?",
-    faq4a: "Oui. Vous pouvez télécharger une image PNG haute résolution.",
-    faq5q: "Quels pays sont pris en charge ?",
-    faq5a: "L'outil accepte les IBAN européens valides pour les virements SEPA.",
-    footer: "Générateur QR Code SEPA gratuit.",
-    disclaimer: "Vérifiez toujours les informations de paiement auprès de votre banque.",
-    errors: {
-        library: "La bibliothèque QR n'a pas pu être chargée. Rechargez la page.",
-        name: "Veuillez saisir le nom du bénéficiaire.",
-        iban: "Veuillez saisir un IBAN européen valide.",
-        bic: "Veuillez saisir un BIC/SWIFT valide ou laisser le champ vide.",
-        amount: "Veuillez saisir un montant valide avec deux décimales maximum.",
-        reference: "La référence ne peut pas dépasser 140 caractères.",
-        size: "Les informations de paiement sont trop longues.",
-        generic: "Une erreur est survenue lors de la génération.",
-        canvas: "Votre navigateur ne prend pas en charge Canvas."
-    },
-    success: "Votre QR Code SEPA a été créé avec succès."
+fr:{
+heroTitle:"Générateur QR SEPA et GiroCode gratuit",
+heroDesc:"Créez des QR codes de paiement SEPA et téléchargez vos reçus.",
+privacyTitle:"100 % privé et conforme au RGPD",
+privacyText:"Toutes les données IBAN sont traitées localement dans votre navigateur.",
+formTitle:"Informations de paiement",
+formDesc:"Saisissez les coordonnées bancaires européennes du bénéficiaire.",
+sample:"🇩🇪 Remplir un IBAN allemand de test",
+name:"Nom du bénéficiaire",
+iban:"IBAN européen",
+bic:"Code BIC / SWIFT (Facultatif)",
+amount:"Montant en EUR (€) (Facultatif)",
+purpose:"Code motif (Facultatif)",
+reference:"Référence / Facture (Facultatif)",
+ibanHint:"Les espaces sont ajoutés automatiquement. Vérification locale de l'IBAN.",
+amountHint:"Minimum 0,01 € - Maximum 999 999 999,99 €",
+referenceHint:"Référence de paiement / description",
+generate:"✨ Générer le QR SEPA",
+preview:"Aperçu du QR code",
+previewDesc:"Votre QR code apparaîtra ici.",
+empty:"Saisissez vos informations puis cliquez sur Générer.",
+success:"✓ QR code généré avec succès",
+summary:"Résumé du paiement",
+beneficiary:"Bénéficiaire",
+ibanSummary:"IBAN",
+amountSummary:"Montant",
+bicSummary:"BIC",
+referenceSummary:"Référence",
+download:"⬇ Télécharger PNG haute résolution",
+print:"🖨 Imprimer le reçu",
+seo:"Guide du QR code SEPA et GiroCode européen",
+intro:"Un QR code SEPA, également appelé GiroCode, simplifie les virements bancaires européens.",
+howTitle:"Comment fonctionne un QR code SEPA ?",
+howText:"Le QR code contient le nom du bénéficiaire, l'IBAN, le BIC facultatif, le montant et la référence au format EPC069-12. L'utilisateur le scanne avec une application bancaire compatible.",
+banksTitle:"Quelles applications bancaires européennes sont compatibles ?",
+banksText:"Des fonctionnalités compatibles peuvent être disponibles chez Sparkasse, ING, Deutsche Bank, N26, Revolut, BNP Paribas et Santander. La compatibilité dépend de la banque et de l'application.",
+privateTitle:"Mes données IBAN sont-elles envoyées à un serveur ?",
+privateText:"Non. La validation et la création du QR code se font localement dans votre navigateur. La bibliothèque QR est chargée depuis un CDN externe.",
+faq:"Questions fréquentes",
+faq1q:"Qu'est-ce qu'un GiroCode ?",
+faq1a:"Un GiroCode est un QR code standard contenant des informations de virement SEPA.",
+faq2q:"Le générateur est-il gratuit ?",
+faq2a:"Oui. Vous pouvez créer et télécharger votre QR code gratuitement.",
+faq3q:"L'IBAN est-il vérifié ?",
+faq3a:"Oui. La longueur du pays et la somme de contrôle MOD-97 sont vérifiées. Cela ne confirme pas l'existence du compte.",
+faq4q:"Toutes les applications bancaires peuvent-elles le lire ?",
+faq4a:"Non. L'application doit prendre en charge le format EPC SEPA.",
+faq5q:"Le QR code effectue-t-il le paiement ?",
+faq5a:"Non. Le payeur doit vérifier les informations et autoriser le virement dans sa banque.",
+footer:"Générateur QR SEPA et GiroCode européen gratuit",
+required:"Veuillez remplir tous les champs obligatoires.",
+nameInvalid:"Saisissez un nom de bénéficiaire (70 caractères maximum).",
+ibanInvalid:"IBAN invalide. Vérifiez le pays, la longueur et la somme de contrôle.",
+ibanValid:"✓ IBAN valide.",
+bicInvalid:"Le BIC doit comporter 8 ou 11 caractères valides.",
+bicValid:"✓ Format BIC valide.",
+amountInvalid:"Saisissez un montant entre 0,01 € et 999 999 999,99 €.",
+amountValid:"✓ Montant EUR valide.",
+purposeInvalid:"Le code motif doit contenir 4 caractères alphanumériques.",
+purposeValid:"✓ Code motif valide.",
+tooLong:"Le contenu QR dépasse la limite EPC de 331 octets.",
+qrError:"Impossible de créer le QR code. Vérifiez les informations.",
+noLibrary:"Bibliothèque QR indisponible. Vérifiez votre connexion.",
+downloadError:"Impossible de créer le fichier PNG.",
+sampleLoaded:"Exemple allemand chargé. Cet IBAN est un IBAN de test.",
+generated:"QR code créé avec succès."
 },
 
-es: {
-    heroTitle: "Generador de código QR SEPA gratis",
-    heroDesc: "Crea códigos QR de pago SEPA de forma rápida y gratuita.",
-    privacy: "100 % privado: generado localmente en tu navegador (compatible con RGPD)",
-    formTitle: "Información de pago",
-    formDesc: "Introduce los datos de tu transferencia.",
-    beneficiary: "Nombre del beneficiario",
-    beneficiaryHint: "Máximo 70 caracteres.",
-    ibanHint: "Introduce un IBAN europeo válido. Se eliminarán los espacios.",
-    bic: "BIC / SWIFT (Opcional)",
-    amount: "Importe en EUR (€)",
-    amountHint: "Déjalo vacío si el pagador debe elegir el importe.",
-    reference: "Referencia de pago / Número de factura",
-    referenceHint: "Máximo 140 caracteres.",
-    generate: "Generar código QR SEPA",
-    previewTitle: "Vista previa del QR",
-    previewDesc: "Tu código QR aparecerá aquí.",
-    placeholder: "Tu código QR aparecerá aquí",
-    download: "Descargar PNG",
-    downloadInfo: "PNG de alta resolución · Formato EPC069-12",
-    faqTitle: "Preguntas frecuentes",
-    faq1q: "¿Qué es un código QR SEPA?",
-    faq1a: "Es un código QR que contiene información bancaria estandarizada para realizar transferencias compatibles.",
-    faq2q: "¿Esta herramienta es gratuita?",
-    faq2a: "Sí. Puedes generar y descargar códigos QR SEPA sin pagar ni registrarte.",
-    faq3q: "¿Mi IBAN es privado?",
-    faq3a: "La información de pago se procesa localmente en tu navegador.",
-    faq4q: "¿Puedo descargar el código QR?",
-    faq4a: "Sí. Puedes descargar una imagen PNG de alta resolución.",
-    faq5q: "¿Qué países son compatibles?",
-    faq5a: "La herramienta admite IBAN europeos válidos para transferencias SEPA.",
-    footer: "Generador gratuito de códigos QR SEPA.",
-    disclaimer: "Verifica siempre la información de pago con tu banco.",
-    errors: {
-        library: "No se pudo cargar la biblioteca QR. Recarga la página.",
-        name: "Introduce el nombre del beneficiario.",
-        iban: "Introduce un IBAN europeo válido.",
-        bic: "Introduce un código BIC/SWIFT válido o deja el campo vacío.",
-        amount: "Introduce un importe válido con un máximo de dos decimales.",
-        reference: "La referencia no puede superar los 140 caracteres.",
-        size: "La información de pago es demasiado larga.",
-        generic: "Se produjo un error al generar el código QR.",
-        canvas: "Tu navegador no admite Canvas."
-    },
-    success: "Tu código QR SEPA se ha generado correctamente."
+es:{
+heroTitle:"Generador gratuito de QR SEPA y GiroCode",
+heroDesc:"Crea códigos QR de pago SEPA y descarga comprobantes.",
+privacyTitle:"100 % privado y conforme al RGPD",
+privacyText:"Todos los datos IBAN se procesan localmente en tu navegador.",
+formTitle:"Datos de pago",
+formDesc:"Introduce los datos bancarios europeos del beneficiario.",
+sample:"🇩🇪 Cargar IBAN alemán de prueba",
+name:"Nombre del beneficiario",
+iban:"IBAN europeo",
+bic:"Código BIC / SWIFT (Opcional)",
+amount:"Importe en EUR (€) (Opcional)",
+purpose:"Código de finalidad (Opcional)",
+reference:"Referencia / Factura (Opcional)",
+ibanHint:"Los espacios se añaden automáticamente. Validación local del IBAN.",
+amountHint:"Mínimo 0,01 € - Máximo 999.999.999,99 €",
+referenceHint:"Referencia de pago / descripción de factura",
+generate:"✨ Generar código QR SEPA",
+preview:"Vista previa del QR",
+previewDesc:"Tu código QR aparecerá aquí.",
+empty:"Introduce los datos y pulsa Generar.",
+success:"✓ Código QR generado correctamente",
+summary:"Resumen del pago",
+beneficiary:"Beneficiario",
+ibanSummary:"IBAN",
+amountSummary:"Importe",
+bicSummary:"BIC",
+referenceSummary:"Referencia",
+download:"⬇ Descargar PNG de alta resolución",
+print:"🖨 Imprimir comprobante",
+seo:"Guía europea de códigos QR SEPA y GiroCode",
+intro:"Un código QR SEPA, también conocido como GiroCode, facilita las transferencias bancarias europeas.",
+howTitle:"¿Cómo funciona un código QR SEPA?",
+howText:"El QR contiene el nombre del beneficiario, IBAN, BIC opcional, importe y referencia en formato EPC069-12. El usuario lo escanea con una aplicación bancaria compatible.",
+banksTitle:"¿Qué aplicaciones bancarias europeas son compatibles?",
+banksText:"Las funciones compatibles pueden estar disponibles en Sparkasse, ING, Deutsche Bank, N26, Revolut, BNP Paribas y Santander. La disponibilidad depende del banco y de la aplicación.",
+privateTitle:"¿Se suben mis datos IBAN?",
+privateText:"No. La validación y la generación del QR se realizan localmente en tu navegador. La biblioteca QR se carga desde un CDN externo.",
+faq:"Preguntas frecuentes",
+faq1q:"¿Qué es un GiroCode?",
+faq1a:"Es un código QR estandarizado que contiene información para una transferencia SEPA.",
+faq2q:"¿El generador es gratuito?",
+faq2a:"Sí. Puedes crear y descargar códigos QR sin pagar.",
+faq3q:"¿Se valida el IBAN?",
+faq3a:"Sí. Se comprueban la longitud del país y el checksum MOD-97. No se verifica la existencia de la cuenta.",
+faq4q:"¿Todas las aplicaciones bancarias pueden leerlo?",
+faq4a:"No. La aplicación debe admitir el formato EPC SEPA.",
+faq5q:"¿El QR completa el pago?",
+faq5a:"No. El usuario debe revisar y autorizar la transferencia en su banco.",
+footer:"Generador gratuito de QR SEPA y GiroCode europeo",
+required:"Completa todos los campos obligatorios.",
+nameInvalid:"Introduce un nombre válido (máximo 70 caracteres).",
+ibanInvalid:"IBAN no válido. Comprueba país, longitud y checksum.",
+ibanValid:"✓ IBAN válido.",
+bicInvalid:"El BIC debe tener 8 u 11 caracteres válidos.",
+bicValid:"✓ Formato BIC válido.",
+amountInvalid:"Introduce un importe entre 0,01 € y 999.999.999,99 €.",
+amountValid:"✓ Importe EUR válido.",
+purposeInvalid:"El código debe tener 4 caracteres alfanuméricos.",
+purposeValid:"✓ Código válido.",
+tooLong:"El contenido supera el límite EPC de 331 bytes.",
+qrError:"No se pudo generar el código QR.",
+noLibrary:"No se pudo cargar la biblioteca QR.",
+downloadError:"No se pudo crear el archivo PNG.",
+sampleLoaded:"Datos de prueba alemanes cargados.",
+generated:"Código QR generado correctamente."
 },
 
-it: {
-    heroTitle: "Generatore codice QR SEPA gratuito",
-    heroDesc: "Crea codici QR per pagamenti SEPA in modo semplice e gratuito.",
-    privacy: "100% privato: generato localmente nel browser (conforme al GDPR)",
-    formTitle: "Informazioni di pagamento",
-    formDesc: "Inserisci i dati del pagamento.",
-    beneficiary: "Nome del beneficiario",
-    beneficiaryHint: "Massimo 70 caratteri.",
-    ibanHint: "Inserisci un IBAN europeo valido. Gli spazi vengono rimossi.",
-    bic: "BIC / SWIFT (Facoltativo)",
-    amount: "Importo in EUR (€)",
-    amountHint: "Lascia vuoto se il pagatore deve scegliere l'importo.",
-    reference: "Riferimento pagamento / Numero fattura",
-    referenceHint: "Massimo 140 caratteri.",
-    generate: "Genera codice QR SEPA",
-    previewTitle: "Anteprima QR",
-    previewDesc: "Il codice QR apparirà qui.",
-    placeholder: "Il codice QR apparirà qui",
-    download: "Scarica PNG",
-    downloadInfo: "PNG ad alta risoluzione · Formato EPC069-12",
-    faqTitle: "Domande frequenti",
-    faq1q: "Che cos'è un codice QR SEPA?",
-    faq1a: "È un codice QR che contiene informazioni bancarie standardizzate per i bonifici compatibili.",
-    faq2q: "Questo strumento è gratuito?",
-    faq2a: "Sì. Puoi generare e scaricare codici QR SEPA gratuitamente.",
-    faq3q: "Il mio IBAN è privato?",
-    faq3a: "Le informazioni di pagamento vengono elaborate localmente nel browser.",
-    faq4q: "Posso scaricare il codice QR?",
-    faq4a: "Sì. Puoi scaricare un'immagine PNG ad alta risoluzione.",
-    faq5q: "Quali paesi sono supportati?",
-    faq5a: "Lo strumento supporta IBAN europei validi per i pagamenti SEPA.",
-    footer: "Generatore gratuito di codici QR SEPA.",
-    disclaimer: "Verifica sempre i dati di pagamento con la tua banca.",
-    errors: {
-        library: "Impossibile caricare la libreria QR. Ricarica la pagina.",
-        name: "Inserisci il nome del beneficiario.",
-        iban: "Inserisci un IBAN europeo valido.",
-        bic: "Inserisci un codice BIC/SWIFT valido oppure lascia il campo vuoto.",
-        amount: "Inserisci un importo valido con massimo due decimali.",
-        reference: "Il riferimento non può superare 140 caratteri.",
-        size: "Le informazioni di pagamento sono troppo lunghe.",
-        generic: "Si è verificato un errore durante la generazione.",
-        canvas: "Il browser non supporta Canvas."
-    },
-    success: "Il tuo codice QR SEPA è stato generato correttamente."
+it:{
+heroTitle:"Generatore QR SEPA e GiroCode gratuito",
+heroDesc:"Crea codici QR di pagamento SEPA e scarica le ricevute.",
+privacyTitle:"100% privato e conforme al GDPR",
+privacyText:"Tutti i dati IBAN vengono elaborati localmente nel browser.",
+formTitle:"Dettagli del pagamento",
+formDesc:"Inserisci i dati bancari europei del beneficiario.",
+sample:"🇩🇪 Inserisci IBAN tedesco di prova",
+name:"Nome del beneficiario",
+iban:"IBAN europeo",
+bic:"Codice BIC / SWIFT (Facoltativo)",
+amount:"Importo in EUR (€) (Facoltativo)",
+purpose:"Codice causale (Facoltativo)",
+reference:"Riferimento / Fattura (Facoltativo)",
+ibanHint:"Gli spazi vengono aggiunti automaticamente. Controllo IBAN locale.",
+amountHint:"Minimo 0,01 € - Massimo 999.999.999,99 €",
+referenceHint:"Riferimento pagamento / descrizione fattura",
+generate:"✨ Genera QR SEPA",
+preview:"Anteprima QR",
+previewDesc:"Il codice QR apparirà qui.",
+empty:"Inserisci i dati e premi Genera.",
+success:"✓ Codice QR generato correttamente",
+summary:"Riepilogo pagamento",
+beneficiary:"Beneficiario",
+ibanSummary:"IBAN",
+amountSummary:"Importo",
+bicSummary:"BIC",
+referenceSummary:"Riferimento",
+download:"⬇ Scarica PNG ad alta risoluzione",
+print:"🖨 Stampa ricevuta",
+seo:"Guida europea ai codici QR SEPA e GiroCode",
+intro:"Un codice QR SEPA, chiamato anche GiroCode, semplifica i bonifici bancari europei.",
+howTitle:"Come funziona un QR SEPA?",
+howText:"Il codice contiene nome del beneficiario, IBAN, BIC facoltativo, importo e riferimento nel formato EPC069-12.",
+banksTitle:"Quali app bancarie europee supportano GiroCode?",
+banksText:"Le funzionalità QR possono essere disponibili nelle app di Sparkasse, ING, Deutsche Bank, N26, Revolut, BNP Paribas e Santander. Il supporto varia in base alla banca e all'app.",
+privateTitle:"I miei dati IBAN vengono caricati?",
+privateText:"No. La convalida e la generazione avvengono localmente nel browser. La libreria QR viene caricata da un CDN esterno.",
+faq:"Domande frequenti",
+faq1q:"Che cos'è un GiroCode?",
+faq1a:"È un codice QR standardizzato che contiene informazioni per un bonifico SEPA.",
+faq2q:"Il generatore è gratuito?",
+faq2a:"Sì. Puoi creare e scaricare il codice QR gratuitamente.",
+faq3q:"Lo strumento verifica l'IBAN?",
+faq3a:"Sì. Verifica la lunghezza nazionale e il checksum MOD-97, ma non l'esistenza del conto.",
+faq4q:"Tutte le app bancarie possono leggerlo?",
+faq4a:"No. L'app deve supportare il formato EPC SEPA.",
+faq5q:"Il QR completa il pagamento?",
+faq5a:"No. Il pagatore deve controllare e autorizzare il bonifico.",
+footer:"Generatore gratuito europeo QR SEPA e GiroCode",
+required:"Compila tutti i campi obbligatori.",
+nameInvalid:"Inserisci un nome valido (massimo 70 caratteri).",
+ibanInvalid:"IBAN non valido. Controlla paese, lunghezza e checksum.",
+ibanValid:"✓ IBAN valido.",
+bicInvalid:"Il BIC deve contenere 8 o 11 caratteri validi.",
+bicValid:"✓ Formato BIC valido.",
+amountInvalid:"Inserisci un importo tra 0,01 € e 999.999.999,99 €.",
+amountValid:"✓ Importo EUR valido.",
+purposeInvalid:"Il codice deve contenere 4 caratteri alfanumerici.",
+purposeValid:"✓ Codice valido.",
+tooLong:"Il contenuto supera il limite EPC di 331 byte.",
+qrError:"Impossibile generare il codice QR.",
+noLibrary:"Libreria QR non disponibile.",
+downloadError:"Impossibile creare il file PNG.",
+sampleLoaded:"Dati tedeschi di prova caricati.",
+generated:"Codice QR generato correttamente."
 },
 
-nl: {
-    heroTitle: "Gratis SEPA QR code generator",
-    heroDesc: "Maak eenvoudig professionele SEPA-betaal QR-codes. Gratis en zonder registratie.",
-    privacy: "100% privé: lokaal gegenereerd in je browser (AVG-conform)",
-    formTitle: "Betalingsgegevens",
-    formDesc: "Vul je betalingsgegevens in.",
-    beneficiary: "Naam begunstigde",
-    beneficiaryHint: "Maximaal 70 tekens.",
-    ibanHint: "Vul een geldig Europees IBAN in. Spaties worden verwijderd.",
-    bic: "BIC / SWIFT (Optioneel)",
-    amount: "Bedrag in EUR (€)",
-    amountHint: "Laat leeg als de betaler zelf het bedrag moet kiezen.",
-    reference: "Betalingskenmerk / Factuurnummer",
-    referenceHint: "Maximaal 140 tekens.",
-    generate: "SEPA QR-code genereren",
-    previewTitle: "QR-code voorbeeld",
-    previewDesc: "Je QR-code verschijnt hier.",
-    placeholder: "Je QR-code verschijnt hier",
-    download: "PNG downloaden",
-    downloadInfo: "PNG met hoge resolutie · EPC069-12-formaat",
-    faqTitle: "Veelgestelde vragen",
-    faq1q: "Wat is een SEPA QR-code?",
-    faq1a: "Een SEPA QR-code bevat gestandaardiseerde bankgegevens die compatibele bankapps kunnen uitlezen.",
-    faq2q: "Is deze tool gratis?",
-    faq2a: "Ja. Je kunt gratis SEPA QR-codes genereren en downloaden.",
-    faq3q: "Is mijn IBAN privé?",
-    faq3a: "Je betalingsgegevens worden lokaal in je browser verwerkt.",
-    faq4q: "Kan ik mijn QR-code downloaden?",
-    faq4a: "Ja. Je kunt een PNG-afbeelding met hoge resolutie downloaden.",
-    faq5q: "Welke landen worden ondersteund?",
-    faq5a: "De tool ondersteunt geldige Europese IBAN's voor SEPA-overboekingen.",
-    footer: "Gratis SEPA QR-codegenerator.",
-    disclaimer: "Controleer betalingsgegevens altijd bij je bank.",
-    errors: {
-        library: "De QR-bibliotheek kon niet worden geladen. Laad de pagina opnieuw.",
-        name: "Vul de naam van de begunstigde in.",
-        iban: "Vul een geldig Europees IBAN in.",
-        bic: "Vul een geldige BIC/SWIFT-code in of laat het veld leeg.",
-        amount: "Vul een geldig bedrag in met maximaal twee decimalen.",
-        reference: "Het betalingskenmerk mag maximaal 140 tekens bevatten.",
-        size: "De betalingsgegevens zijn te lang.",
-        generic: "Er is een fout opgetreden bij het genereren van de QR-code.",
-        canvas: "Je browser ondersteunt Canvas niet."
-    },
-    success: "Je SEPA QR-code is succesvol gegenereerd."
+nl:{
+heroTitle:"Gratis Europese SEPA- en GiroCode QR-generator",
+heroDesc:"Maak SEPA-betaal-QR-codes en download betalingsbewijzen.",
+privacyTitle:"100% privé en AVG-conform",
+privacyText:"Alle IBAN-gegevens worden lokaal in je browser verwerkt.",
+formTitle:"Betalingsgegevens",
+formDesc:"Voer de Europese bankgegevens van de begunstigde in.",
+sample:"🇩🇪 Duitse test-IBAN invullen",
+name:"Naam begunstigde",
+iban:"Europese IBAN",
+bic:"BIC / SWIFT-code (Optioneel)",
+amount:"Bedrag in EUR (€) (Optioneel)",
+purpose:"Doelcode (Optioneel)",
+reference:"Betalingskenmerk / Factuur (Optioneel)",
+ibanHint:"Spaties worden automatisch toegevoegd. Lokale IBAN-controle.",
+amountHint:"Minimum €0,01 - Maximum €999.999.999,99",
+referenceHint:"Betalingskenmerk / factuuromschrijving",
+generate:"✨ SEPA QR-code maken",
+preview:"QR-codevoorbeeld",
+previewDesc:"Je QR-code verschijnt hier.",
+empty:"Voer je gegevens in en klik op Genereren.",
+success:"✓ QR-code succesvol aangemaakt",
+summary:"Betalingsoverzicht",
+beneficiary:"Begunstigde",
+ibanSummary:"IBAN",
+amountSummary:"Bedrag",
+bicSummary:"BIC",
+referenceSummary:"Referentie",
+download:"⬇ Download hoge-resolutie PNG",
+print:"🖨 Betaalbewijs afdrukken",
+seo:"Europese SEPA QR-code en GiroCode gids",
+intro:"Een SEPA QR-code, ook GiroCode genoemd, maakt Europese bankoverschrijvingen eenvoudiger.",
+howTitle:"Hoe werkt een SEPA QR-code?",
+howText:"De QR-code bevat de naam, IBAN, optionele BIC, het bedrag en de betalingsreferentie in EPC069-12-formaat.",
+banksTitle:"Welke Europese bankapps ondersteunen GiroCode?",
+banksText:"QR-functies kunnen beschikbaar zijn bij Sparkasse, ING, Deutsche Bank, N26, Revolut, BNP Paribas en Santander. Ondersteuning verschilt per bank en app.",
+privateTitle:"Worden mijn IBAN-gegevens geüpload?",
+privateText:"Nee. Validatie en QR-generatie gebeuren lokaal in je browser. De QR-bibliotheek wordt via een externe CDN geladen.",
+faq:"Veelgestelde vragen",
+faq1q:"Wat is een GiroCode?",
+faq1a:"Een GiroCode is een gestandaardiseerde QR-code met SEPA-betaalgegevens.",
+faq2q:"Is de generator gratis?",
+faq2a:"Ja. Je kunt gratis QR-codes maken en downloaden.",
+faq3q:"Controleert de tool IBAN-nummers?",
+faq3a:"Ja. De landlengte en MOD-97-controlesom worden gecontroleerd. Het bestaan van de rekening wordt niet bevestigd.",
+faq4q:"Kan elke bankapp de QR-code scannen?",
+faq4a:"Nee. De bankapp moet het EPC SEPA-formaat ondersteunen.",
+faq5q:"Is de QR-code zelf een betaling?",
+faq5a:"Nee. De betaler moet de overschrijving controleren en goedkeuren.",
+footer:"Gratis Europese SEPA- en GiroCode QR-generator",
+required:"Vul alle verplichte velden in.",
+nameInvalid:"Voer een naam in (maximaal 70 tekens).",
+ibanInvalid:"Ongeldige IBAN. Controleer land, lengte en controlesom.",
+ibanValid:"✓ Geldige IBAN.",
+bicInvalid:"BIC moet 8 of 11 geldige tekens bevatten.",
+bicValid:"✓ Geldig BIC-formaat.",
+amountInvalid:"Voer een bedrag in tussen €0,01 en €999.999.999,99.",
+amountValid:"✓ Geldig EUR-bedrag.",
+purposeInvalid:"De doelcode moet 4 alfanumerieke tekens bevatten.",
+purposeValid:"✓ Geldige doelcode.",
+tooLong:"QR-inhoud overschrijdt de EPC-limiet van 331 bytes.",
+qrError:"QR-code kon niet worden gemaakt.",
+noLibrary:"QR-bibliotheek niet beschikbaar.",
+downloadError:"PNG-bestand kon niet worden gemaakt.",
+sampleLoaded:"Duitse testgegevens geladen.",
+generated:"QR-code succesvol aangemaakt."
+},
+
+pt:{
+heroTitle:"Gerador gratuito de QR SEPA e GiroCode europeu",
+heroDesc:"Crie códigos QR de pagamento SEPA e descarregue comprovativos.",
+privacyTitle:"100% privado e em conformidade com o RGPD",
+privacyText:"Todos os dados IBAN são processados localmente no navegador.",
+formTitle:"Dados de pagamento",
+formDesc:"Introduza os dados bancários europeus do beneficiário.",
+sample:"🇩🇪 Preencher IBAN alemão de teste",
+name:"Nome do beneficiário",
+iban:"IBAN europeu",
+bic:"Código BIC / SWIFT (Opcional)",
+amount:"Valor em EUR (€) (Opcional)",
+purpose:"Código de finalidade (Opcional)",
+reference:"Referência / Fatura (Opcional)",
+ibanHint:"Os espaços são adicionados automaticamente. Validação local do IBAN.",
+amountHint:"Mínimo 0,01 € - Máximo 999.999.999,99 €",
+referenceHint:"Referência de pagamento / descrição da fatura",
+generate:"✨ Gerar QR SEPA",
+preview:"Pré-visualização do QR",
+previewDesc:"O código QR aparecerá aqui.",
+empty:"Introduza os dados e clique em Gerar.",
+success:"✓ Código QR gerado com sucesso",
+summary:"Resumo do pagamento",
+beneficiary:"Beneficiário",
+ibanSummary:"IBAN",
+amountSummary:"Valor",
+bicSummary:"BIC",
+referenceSummary:"Referência",
+download:"⬇ Descarregar PNG de alta resolução",
+print:"🖨 Imprimir comprovativo",
+seo:"Guia europeu de QR SEPA e GiroCode",
+intro:"Um código QR SEPA, também conhecido como GiroCode, facilita as transferências bancárias europeias.",
+howTitle:"Como funciona um QR SEPA?",
+howText:"O QR contém o nome do beneficiário, IBAN, BIC opcional, valor e referência no formato EPC069-12.",
+banksTitle:"Que aplicações bancárias europeias suportam GiroCode?",
+banksText:"As funcionalidades QR podem estar disponíveis nas aplicações Sparkasse, ING, Deutsche Bank, N26, Revolut, BNP Paribas e Santander. O suporte varia consoante o banco e a aplicação.",
+privateTitle:"Os meus dados IBAN são enviados?",
+privateText:"Não. A validação e a geração são realizadas localmente no navegador. A biblioteca QR é carregada de um CDN externo.",
+faq:"Perguntas frequentes",
+faq1q:"O que é um GiroCode?",
+faq1a:"É um código QR normalizado que contém informações de transferência SEPA.",
+faq2q:"O gerador é gratuito?",
+faq2a:"Sim. Pode criar e descarregar códigos QR gratuitamente.",
+faq3q:"A ferramenta valida IBAN?",
+faq3a:"Sim. Verifica o comprimento nacional e o checksum MOD-97, mas não confirma a existência da conta.",
+faq4q:"Todas as aplicações bancárias podem ler o código?",
+faq4a:"Não. A aplicação tem de suportar o formato EPC SEPA.",
+faq5q:"O QR conclui o pagamento?",
+faq5a:"Não. O utilizador tem de verificar e autorizar a transferência.",
+footer:"Gerador gratuito de QR SEPA e GiroCode europeu",
+required:"Preencha todos os campos obrigatórios.",
+nameInvalid:"Introduza um nome válido (máximo 70 caracteres).",
+ibanInvalid:"IBAN inválido. Verifique o país, comprimento e checksum.",
+ibanValid:"✓ IBAN válido.",
+bicInvalid:"O BIC deve ter 8 ou 11 caracteres válidos.",
+bicValid:"✓ Formato BIC válido.",
+amountInvalid:"Introduza um valor entre 0,01 € e 999.999.999,99 €.",
+amountValid:"✓ Valor EUR válido.",
+purposeInvalid:"O código deve ter 4 caracteres alfanuméricos.",
+purposeValid:"✓ Código válido.",
+tooLong:"O conteúdo excede o limite EPC de 331 bytes.",
+qrError:"Não foi possível gerar o código QR.",
+noLibrary:"Biblioteca QR indisponível.",
+downloadError:"Não foi possível criar o ficheiro PNG.",
+sampleLoaded:"Dados de teste alemães carregados.",
+generated:"Código QR gerado com sucesso."
+},
+
+pl:{
+heroTitle:"Darmowy europejski generator kodów QR SEPA i GiroCode",
+heroDesc:"Twórz kody QR płatności SEPA i pobieraj potwierdzenia.",
+privacyTitle:"100% prywatności i zgodność z RODO",
+privacyText:"Dane IBAN są przetwarzane lokalnie w przeglądarce.",
+formTitle:"Dane płatności",
+formDesc:"Wprowadź europejskie dane bankowe odbiorcy.",
+sample:"🇩🇪 Wypełnij testowy niemiecki IBAN",
+name:"Nazwa odbiorcy",
+iban:"Europejski IBAN",
+bic:"Kod BIC / SWIFT (Opcjonalnie)",
+amount:"Kwota w EUR (€) (Opcjonalnie)",
+purpose:"Kod celu (Opcjonalnie)",
+reference:"Numer referencyjny / Faktura (Opcjonalnie)",
+ibanHint:"Spacje są dodawane automatycznie. Lokalna walidacja IBAN.",
+amountHint:"Minimum 0,01 € - Maksimum 999 999 999,99 €",
+referenceHint:"Tytuł płatności / opis faktury",
+generate:"✨ Generuj kod QR SEPA",
+preview:"Podgląd kodu QR",
+previewDesc:"Twój kod QR pojawi się tutaj.",
+empty:"Wprowadź dane i kliknij Generuj.",
+success:"✓ Kod QR został wygenerowany",
+summary:"Podsumowanie płatności",
+beneficiary:"Odbiorca",
+ibanSummary:"IBAN",
+amountSummary:"Kwota",
+bicSummary:"BIC",
+referenceSummary:"Referencja",
+download:"⬇ Pobierz PNG w wysokiej rozdzielczości",
+print:"🖨 Drukuj potwierdzenie",
+seo:"Europejski przewodnik SEPA QR i GiroCode",
+intro:"Kod QR SEPA, znany również jako GiroCode, ułatwia europejskie przelewy bankowe.",
+howTitle:"Jak działa kod QR SEPA?",
+howText:"Kod zawiera nazwę odbiorcy, IBAN, opcjonalny BIC, kwotę i referencję w formacie EPC069-12.",
+banksTitle:"Które europejskie aplikacje bankowe obsługują GiroCode?",
+banksText:"Funkcje QR mogą być dostępne w aplikacjach Sparkasse, ING, Deutsche Bank, N26, Revolut, BNP Paribas i Santander. Obsługa zależy od banku i aplikacji.",
+privateTitle:"Czy dane IBAN są wysyłane na serwer?",
+privateText:"Nie. Walidacja i generowanie odbywają się lokalnie w przeglądarce. Biblioteka QR jest ładowana z zewnętrznego CDN.",
+faq:"Często zadawane pytania",
+faq1q:"Czym jest GiroCode?",
+faq1a:"To standardowy kod QR zawierający dane przelewu SEPA.",
+faq2q:"Czy generator jest darmowy?",
+faq2a:"Tak. Możesz bezpłatnie tworzyć i pobierać kody QR.",
+faq3q:"Czy narzędzie sprawdza IBAN?",
+faq3a:"Tak. Sprawdza długość IBAN i sumę kontrolną MOD-97, ale nie potwierdza istnienia rachunku.",
+faq4q:"Czy każda aplikacja bankowa odczyta kod?",
+faq4a:"Nie. Aplikacja musi obsługiwać format EPC SEPA.",
+faq5q:"Czy kod QR sam wykonuje płatność?",
+faq5a:"Nie. Płatnik musi sprawdzić i zatwierdzić przelew.",
+footer:"Darmowy europejski generator QR SEPA i GiroCode",
+required:"Wypełnij wszystkie wymagane pola.",
+nameInvalid:"Wprowadź nazwę odbiorcy (maksymalnie 70 znaków).",
+ibanInvalid:"Nieprawidłowy IBAN. Sprawdź kraj, długość i sumę kontrolną.",
+ibanValid:"✓ Prawidłowy IBAN.",
+bicInvalid:"BIC musi zawierać 8 lub 11 prawidłowych znaków.",
+bicValid:"✓ Prawidłowy format BIC.",
+amountInvalid:"Wprowadź kwotę od 0,01 € do 999 999 999,99 €.",
+amountValid:"✓ Prawidłowa kwota EUR.",
+purposeInvalid:"Kod celu musi zawierać 4 znaki alfanumeryczne.",
+purposeValid:"✓ Prawidłowy kod celu.",
+tooLong:"Dane QR przekraczają limit EPC 331 bajtów.",
+qrError:"Nie można wygenerować kodu QR.",
+noLibrary:"Biblioteka QR jest niedostępna.",
+downloadError:"Nie można utworzyć pliku PNG.",
+sampleLoaded:"Załadowano niemieckie dane testowe.",
+generated:"Kod QR wygenerowany pomyślnie."
+},
+
+sv:{
+heroTitle:"Gratis europeisk SEPA- och GiroCode QR-generator",
+heroDesc:"Skapa SEPA-betalningskoder och ladda ner betalningsunderlag.",
+privacyTitle:"100 % privat och GDPR-kompatibel",
+privacyText:"Alla IBAN-uppgifter behandlas lokalt i din webbläsare.",
+formTitle:"Betalningsuppgifter",
+formDesc:"Ange mottagarens europeiska bankuppgifter.",
+sample:"🇩🇪 Fyll i tyskt test-IBAN",
+name:"Mottagarens namn",
+iban:"Europeiskt IBAN",
+bic:"BIC / SWIFT-kod (Valfritt)",
+amount:"Belopp i EUR (€) (Valfritt)",
+purpose:"Ändamålskod (Valfritt)",
+reference:"Referens / Faktura (Valfritt)",
+ibanHint:"Mellanslag läggs till automatiskt. Lokal IBAN-kontroll.",
+amountHint:"Minimum 0,01 € - Maximum 999 999 999,99 €",
+referenceHint:"Betalningsreferens / fakturabeskrivning",
+generate:"✨ Skapa SEPA QR-kod",
+preview:"Förhandsgranskning av QR-kod",
+previewDesc:"Din QR-kod visas här.",
+empty:"Ange dina uppgifter och klicka på Skapa.",
+success:"✓ QR-koden har skapats",
+summary:"Betalningsöversikt",
+beneficiary:"Mottagare",
+ibanSummary:"IBAN",
+amountSummary:"Belopp",
+bicSummary:"BIC",
+referenceSummary:"Referens",
+download:"⬇ Ladda ner högupplöst PNG",
+print:"🖨 Skriv ut betalningsunderlag",
+seo:"Europeisk guide till SEPA QR och GiroCode",
+intro:"En SEPA QR-kod, även kallad GiroCode, förenklar europeiska banköverföringar.",
+howTitle:"Hur fungerar en SEPA QR-kod?",
+howText:"Koden innehåller mottagarens namn, IBAN, valfri BIC, belopp och referens i EPC069-12-format.",
+banksTitle:"Vilka europeiska bankappar stöder GiroCode?",
+banksText:"QR-funktioner kan finnas i appar från Sparkasse, ING, Deutsche Bank, N26, Revolut, BNP Paribas och Santander. Stödet varierar mellan banker och appar.",
+privateTitle:"Laddas mina IBAN-uppgifter upp?",
+privateText:"Nej. Validering och QR-generering sker lokalt i webbläsaren. QR-biblioteket laddas från ett externt CDN.",
+faq:"Vanliga frågor",
+faq1q:"Vad är GiroCode?",
+faq1a:"En standardiserad QR-kod som innehåller SEPA-betalningsinformation.",
+faq2q:"Är generatorn gratis?",
+faq2a:"Ja. Du kan skapa och ladda ner QR-koder utan kostnad.",
+faq3q:"Validerar verktyget IBAN?",
+faq3a:"Ja. Landets IBAN-längd och MOD-97-kontrollsumma kontrolleras, men inte kontots existens.",
+faq4q:"Kan alla bankappar skanna koden?",
+faq4a:"Nej. Banken måste stödja EPC SEPA-formatet.",
+faq5q:"Genomför QR-koden betalningen?",
+faq5a:"Nej. Betalaren måste granska och godkänna överföringen.",
+footer:"Gratis europeisk SEPA- och GiroCode QR-generator",
+required:"Fyll i alla obligatoriska fält.",
+nameInvalid:"Ange ett mottagarnamn (högst 70 tecken).",
+ibanInvalid:"Ogiltigt IBAN. Kontrollera land, längd och kontrollsumma.",
+ibanValid:"✓ Giltigt IBAN.",
+bicInvalid:"BIC måste innehålla 8 eller 11 giltiga tecken.",
+bicValid:"✓ Giltigt BIC-format.",
+amountInvalid:"Ange ett belopp mellan 0,01 € och 999 999 999,99 €.",
+amountValid:"✓ Giltigt EUR-belopp.",
+purposeInvalid:"Ändamålskoden måste innehålla 4 alfanumeriska tecken.",
+purposeValid:"✓ Giltig ändamålskod.",
+tooLong:"QR-innehållet överskrider EPC-gränsen på 331 byte.",
+qrError:"Det gick inte att skapa QR-koden.",
+noLibrary:"QR-biblioteket kunde inte laddas.",
+downloadError:"PNG-filen kunde inte skapas.",
+sampleLoaded:"Tyska testuppgifter har laddats.",
+generated:"QR-koden har skapats."
+},
+
+fi:{
+heroTitle:"Ilmainen eurooppalainen SEPA- ja GiroCode QR-generaattori",
+heroDesc:"Luo SEPA-maksujen QR-koodeja ja lataa maksutositteet.",
+privacyTitle:"100 % yksityinen ja GDPR-yhteensopiva",
+privacyText:"Kaikki IBAN-tiedot käsitellään paikallisesti selaimessasi.",
+formTitle:"Maksutiedot",
+formDesc:"Syötä maksunsaajan eurooppalaiset pankkitiedot.",
+sample:"🇩🇪 Täytä saksalainen testi-IBAN",
+name:"Maksunsaajan nimi",
+iban:"Eurooppalainen IBAN",
+bic:"BIC / SWIFT-koodi (Valinnainen)",
+amount:"Summa EUR (€) (Valinnainen)",
+purpose:"Maksun tarkoituskoodi (Valinnainen)",
+reference:"Viite / Lasku (Valinnainen)",
+ibanHint:"Välilyönnit lisätään automaattisesti. IBAN tarkistetaan paikallisesti.",
+amountHint:"Vähintään 0,01 € - Enintään 999 999 999,99 €",
+referenceHint:"Maksuviite / laskun kuvaus",
+generate:"✨ Luo SEPA QR-koodi",
+preview:"QR-koodin esikatselu",
+previewDesc:"QR-koodisi näkyy tässä.",
+empty:"Syötä maksutiedot ja napsauta Luo.",
+success:"✓ QR-koodi luotu onnistuneesti",
+summary:"Maksun yhteenveto",
+beneficiary:"Maksunsaaja",
+ibanSummary:"IBAN",
+amountSummary:"Summa",
+bicSummary:"BIC",
+referenceSummary:"Viite",
+download:"⬇ Lataa korkearesoluutioinen PNG",
+print:"🖨 Tulosta maksutosite",
+seo:"Eurooppalainen SEPA QR- ja GiroCode-opas",
+intro:"SEPA QR-koodi, jota kutsutaan myös GiroCodeksi, helpottaa eurooppalaisia pankkisiirtoja.",
+howTitle:"Miten SEPA QR-koodi toimii?",
+howText:"QR-koodi sisältää maksunsaajan nimen, IBAN-numeron, valinnaisen BIC-koodin, summan ja viitteen EPC069-12-muodossa.",
+banksTitle:"Mitkä eurooppalaiset pankkisovellukset tukevat GiroCodea?",
+banksText:"QR-maksutoimintoja voi olla saatavilla Sparkassen, ING:n, Deutsche Bankin, N26:n, Revolutin, BNP Paribasin ja Santanderin sovelluksissa. Tuki vaihtelee pankin ja sovelluksen mukaan.",
+privateTitle:"Ladataanko IBAN-tietoni palvelimelle?",
+privateText:"Ei. Tarkistus ja QR-koodin luonti tapahtuvat paikallisesti selaimessa. QR-kirjasto ladataan ulkoisesta CDN-palvelusta.",
+faq:"Usein kysytyt kysymykset",
+faq1q:"Mikä on GiroCode?",
+faq1a:"Se on standardoitu QR-koodi, joka sisältää SEPA-maksutiedot.",
+faq2q:"Onko generaattori ilmainen?",
+faq2a:"Kyllä. Voit luoda ja ladata QR-koodeja maksutta.",
+faq3q:"Tarkistaako työkalu IBAN-numeron?",
+faq3a:"Kyllä. Se tarkistaa maan IBAN-pituuden ja MOD-97-tarkistussumman, mutta ei tilin olemassaoloa.",
+faq4q:"Voiko jokainen pankkisovellus lukea koodin?",
+faq4a:"Ei. Pankkisovelluksen on tuettava EPC SEPA -muotoa.",
+faq5q:"Suorittaako QR-koodi maksun?",
+faq5a:"Ei. Maksajan on tarkistettava ja hyväksyttävä siirto pankissaan.",
+footer:"Ilmainen eurooppalainen SEPA- ja GiroCode QR-generaattori",
+required:"Täytä kaikki pakolliset kentät.",
+nameInvalid:"Anna maksunsaajan nimi (enintään 70 merkkiä).",
+ibanInvalid:"Virheellinen IBAN. Tarkista maa, pituus ja tarkistussumma.",
+ibanValid:"✓ Kelvollinen IBAN.",
+bicInvalid:"BIC-koodissa on oltava 8 tai 11 kelvollista merkkiä.",
+bicValid:"✓ Kelvollinen BIC-muoto.",
+amountInvalid:"Anna summa väliltä 0,01 € – 999 999 999,99 €.",
+amountValid:"✓ Kelvollinen EUR-summa.",
+purposeInvalid:"Tarkoituskoodissa on oltava 4 aakkosnumeerista merkkiä.",
+purposeValid:"✓ Kelvollinen tarkoituskoodi.",
+tooLong:"QR-sisältö ylittää EPC:n 331 tavun rajan.",
+qrError:"QR-koodin luonti epäonnistui.",
+noLibrary:"QR-kirjastoa ei voitu ladata.",
+downloadError:"PNG-tiedostoa ei voitu luoda.",
+sampleLoaded:"Saksalaiset testitiedot ladattu.",
+generated:"QR-koodi luotu onnistuneesti."
 }
 
 };
 
-/* =========================================
-   LANGUAGE HANDLING
-========================================= */
-
-let currentLanguage = "en";
-
-function setLanguage(lang) {
-
-    if (!translations[lang]) return;
-
-    currentLanguage = lang;
-
-    document.documentElement.lang = lang;
-
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-
-        const key = element.dataset.i18n;
-
-        if (translations[lang][key]) {
-            element.textContent = translations[lang][key];
-        }
-
-    });
-
-    document.querySelectorAll(".lang-btn").forEach(button => {
-
-        button.classList.toggle(
-            "active",
-            button.dataset.lang === lang
-        );
-
-        button.setAttribute(
-            "aria-pressed",
-            button.dataset.lang === lang ? "true" : "false"
-        );
-
-    });
-
-}
-
-document.querySelectorAll(".lang-btn").forEach(button => {
-
-    button.addEventListener("click", () => {
-        setLanguage(button.dataset.lang);
-    });
-
-});
-
-const browserLanguage =
-    (navigator.language || "en").slice(0, 2).toLowerCase();
-
-setLanguage(
-    translations[browserLanguage]
-        ? browserLanguage
-        : "en"
-);
-
-/* =========================================
-   IBAN VALIDATION
-========================================= */
+/* ==========================================
+   COUNTRY IBAN LENGTHS
+   SEPA IBAN country formats
+========================================== */
 
 const ibanLengths = {
-    AL: 28,
-    AD: 24,
-    AT: 20,
-    AZ: 28,
-    BH: 22,
-    BE: 16,
-    BA: 20,
-    BG: 22,
-    HR: 21,
-    CY: 28,
-    CZ: 24,
-    DK: 18,
-    EE: 20,
-    FO: 18,
-    FI: 18,
-    FR: 27,
-    GE: 22,
-    DE: 22,
-    GI: 23,
-    GR: 27,
-    GL: 18,
-    HU: 28,
-    IS: 26,
-    IE: 22,
-    IL: 23,
-    IT: 27,
-    JO: 30,
-    KZ: 20,
-    KW: 30,
-    LV: 21,
-    LB: 28,
-    LI: 21,
-    LT: 20,
-    LU: 20,
-    MT: 31,
-    MR: 27,
-    MU: 30,
-    MC: 27,
-    MD: 24,
-    ME: 22,
-    NL: 18,
-    MK: 19,
-    NO: 15,
-    PK: 24,
-    PS: 29,
-    PL: 28,
-    PT: 25,
-    QA: 29,
-    RO: 24,
-    SM: 27,
-    SA: 24,
-    RS: 22,
-    SK: 24,
-    SI: 19,
-    ES: 24,
-    SE: 24,
-    CH: 21,
-    TN: 24,
-    TR: 26,
-    AE: 23,
-    GB: 22,
-    VA: 22,
-    XK: 20
+AD:24, AL:28, AT:20, BE:16, BG:22,
+CH:21, CY:28, CZ:24, DE:22, DK:18,
+EE:20, ES:24, FI:18, FO:18, FR:27,
+GB:22, GI:23, GR:27, HR:21, HU:28,
+IE:22, IS:26, IT:27, LI:21, LT:20,
+LU:20, LV:21, MC:27, MD:24, ME:22,
+MK:19, MT:31, NL:18, NO:15, PL:28,
+PT:25, RO:24, RS:22, SE:24, SI:19,
+SK:24, SM:27, VA:22
 };
 
-function normalizeIBAN(value) {
+/* ==========================================
+   ELEMENT HELPERS
+========================================== */
 
-    return value
-        .replace(/\s+/g, "")
-        .toUpperCase();
+const $ = id => document.getElementById(id);
 
+let currentLang = "en";
+let currentPayload = "";
+let currentQRCanvas = null;
+
+function t(key) {
+  return translations[currentLang][key] ||
+         translations.en[key] || key;
+}
+
+function setText(id,key) {
+  $(id).textContent = t(key);
+}
+
+function showStatus(id,text,type="") {
+  const el = $(id);
+  el.textContent = text;
+  el.className = "validation " + type;
+}
+
+function showMessage(text,type="success") {
+  const el = $("message");
+  el.textContent = text;
+  el.className = "message " + type;
+}
+
+function clearMessage() {
+  $("message").className = "message";
+  $("message").textContent = "";
+}
+
+/* ==========================================
+   LANGUAGE SWITCHER
+========================================== */
+
+const languageMap = {
+  heroTitle:"heroTitle",
+  heroDesc:"heroDesc",
+  privacyTitle:"privacyTitle",
+  privacyText:"privacyText",
+  formTitle:"formTitle",
+  formDesc:"formDesc",
+  ibanHint:"ibanHint",
+  amountHint:"amountHint",
+  referenceHint:"referenceHint",
+  previewTitle:"preview",
+  previewDesc:"previewDesc",
+  emptyText:"empty",
+  resultHeading:"success",
+  summaryTitle:"summary",
+  sumNameLabel:"beneficiary",
+  sumIbanLabel:"ibanSummary",
+  sumAmountLabel:"amountSummary",
+  sumBicLabel:"bicSummary",
+  sumReferenceLabel:"referenceSummary",
+  downloadBtn:"download",
+  printBtn:"print",
+  seoTitle:"seo",
+  seoIntro:"intro",
+  howTitle:"howTitle",
+  howText:"howText",
+  banksTitle:"banksTitle",
+  banksText:"banksText",
+  privateTitle:"privateTitle",
+  privateText:"privateText",
+  faqTitle:"faq",
+  faq1q:"faq1q",
+  faq1a:"faq1a",
+  faq2q:"faq2q",
+  faq2a:"faq2a",
+  faq3q:"faq3q",
+  faq3a:"faq3a",
+  faq4q:"faq4q",
+  faq4a:"faq4a",
+  faq5q:"faq5q",
+  faq5a:"faq5a",
+  footerText:"footer"
+};
+
+function applyLanguage(lang) {
+  if(!translations[lang]) lang = "en";
+  currentLang = lang;
+
+  document.documentElement.lang = lang;
+
+  for(const [id,key] of Object.entries(languageMap)) {
+    setText(id,key);
+  }
+
+  $("sampleBtn").textContent = t("sample");
+  $("generateBtn").textContent = t("generate");
+
+  $("nameLabel").innerHTML =
+    t("name") + ' <span class="required">*</span>';
+
+  $("ibanLabel").innerHTML =
+    t("iban") + ' <span class="required">*</span>';
+
+  $("bicLabel").textContent = t("bic");
+  $("amountLabel").textContent = t("amount");
+  $("purposeLabel").textContent = t("purpose");
+  $("referenceLabel").textContent = t("reference");
+
+  $("language").value = lang;
+
+  if($("result").classList.contains("show")) {
+    validateAll(false);
+  }
+}
+
+$("language").addEventListener("change",e => {
+  applyLanguage(e.target.value);
+});
+
+/* ==========================================
+   IBAN FORMATTING & CHECKSUM
+========================================== */
+
+function cleanIBAN(value) {
+  return value.replace(/[^a-zA-Z0-9]/g,"").toUpperCase();
+}
+
+function formatIBAN(value) {
+  return cleanIBAN(value).replace(/(.{4})/g,"$1 ").trim();
 }
 
 function validateIBAN(value) {
+  const iban = cleanIBAN(value);
 
-    const iban = normalizeIBAN(value);
+  if(!/^[A-Z]{2}[0-9]{2}[A-Z0-9]+$/.test(iban)) {
+    return false;
+  }
 
-    if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]+$/.test(iban)) {
-        return false;
+  const country = iban.slice(0,2);
+
+  if(!Object.prototype.hasOwnProperty.call(ibanLengths,country)) {
+    return false;
+  }
+
+  if(iban.length !== ibanLengths[country]) {
+    return false;
+  }
+
+  const rearranged = iban.slice(4) + iban.slice(0,4);
+
+  let remainder = 0;
+
+  for(const char of rearranged) {
+    const converted = /[A-Z]/.test(char)
+      ? String(char.charCodeAt(0)-55)
+      : char;
+
+    for(const digit of converted) {
+      remainder = (remainder * 10 + Number(digit)) % 97;
     }
+  }
 
-    const country = iban.slice(0, 2);
-
-    if (!ibanLengths[country]) {
-        return false;
-    }
-
-    if (iban.length !== ibanLengths[country]) {
-        return false;
-    }
-
-    const rearranged =
-        iban.slice(4) + iban.slice(0, 4);
-
-    let remainder = 0;
-
-    for (const character of rearranged) {
-
-        const converted =
-            character >= "A" && character <= "Z"
-                ? String(character.charCodeAt(0) - 55)
-                : character;
-
-        for (const digit of converted) {
-
-            remainder =
-                (remainder * 10 + Number(digit)) % 97;
-
-        }
-
-    }
-
-    return remainder === 1;
-
+  return remainder === 1;
 }
 
-/* =========================================
+$("iban").addEventListener("input",function() {
+  const position = this.selectionStart;
+  const oldLength = this.value.length;
+
+  this.value = formatIBAN(this.value);
+
+  const newLength = this.value.length;
+  const nextPosition = Math.max(0,position + (newLength-oldLength));
+
+  this.setSelectionRange(nextPosition,nextPosition);
+
+  checkIBAN(false);
+  clearMessage();
+});
+
+function checkIBAN(showEmpty=true) {
+  const value = cleanIBAN($("iban").value);
+  const input = $("iban");
+
+  input.classList.remove("valid","invalid");
+
+  if(!value) {
+    showStatus("ibanStatus",showEmpty ? "" : t("ibanInvalid"));
+    return false;
+  }
+
+  if(validateIBAN(value)) {
+    input.classList.add("valid");
+    showStatus("ibanStatus",t("ibanValid"),"good");
+    return true;
+  }
+
+  input.classList.add("invalid");
+
+  if(value.length >= 2) {
+    showStatus("ibanStatus",t("ibanInvalid"),"bad");
+  }
+
+  return false;
+}
+
+/* ==========================================
    BIC VALIDATION
-========================================= */
+========================================== */
 
-function validateBIC(bic) {
+function checkBIC() {
+  const bic = $("bic").value.trim().toUpperCase();
 
-    if (!bic) return true;
+  $("bic").value = bic;
 
-    return /^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(bic);
+  if(!bic) {
+    showStatus("bicStatus","");
+    return true;
+  }
 
+  const valid = /^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(bic);
+
+  if(valid) {
+    showStatus("bicStatus",t("bicValid"),"good");
+  } else {
+    showStatus("bicStatus",t("bicInvalid"),"bad");
+  }
+
+  return valid;
 }
 
-/* =========================================
-   EPC069-12 PAYLOAD
-========================================= */
+$("bic").addEventListener("input",() => {
+  checkBIC();
+  clearMessage();
+});
 
-function buildEPCPayload(data) {
+/* ==========================================
+   AMOUNT VALIDATION
+========================================== */
 
-    const fields = [
+function parseAmount(value) {
+  let raw = value.trim();
 
-        "BCD",
-        "002",
-        "1",
-        "SCT",
-        data.bic,
-        data.name,
-        data.iban,
-        data.amount,
-        "",
-        "",
-        data.reference
+  if(!raw) return null;
 
-    ];
+  raw = raw.replace(/\s/g,"");
 
-    return fields.join("\n");
+  if(raw.includes(",") && raw.includes(".")) {
+    const comma = raw.lastIndexOf(",");
+    const dot = raw.lastIndexOf(".");
 
+    if(comma > dot) {
+      raw = raw.replace(/\./g,"").replace(",",".");
+    } else {
+      raw = raw.replace(/,/g,"");
+    }
+  } else if(raw.includes(",")) {
+    raw = raw.replace(",",".");
+  }
+
+  if(!/^\d+(\.\d{1,2})?$/.test(raw)) {
+    return NaN;
+  }
+
+  const amount = Number(raw);
+
+  if(!Number.isFinite(amount)) return NaN;
+
+  return amount;
 }
 
-/* =========================================
-   QR CODE GENERATION
-========================================= */
+function checkAmount() {
+  const raw = $("amount").value;
 
-const form = document.getElementById("paymentForm");
+  if(!raw.trim()) {
+    showStatus("amountStatus","");
+    return true;
+  }
 
-const canvas = document.getElementById("qrCanvas");
+  const amount = parseAmount(raw);
 
-const ctx = canvas.getContext("2d");
+  if(
+    Number.isNaN(amount) ||
+    amount < 0.01 ||
+    amount > 999999999.99
+  ) {
+    showStatus("amountStatus",t("amountInvalid"),"bad");
+    return false;
+  }
 
-const placeholder =
-    document.getElementById("qrPlaceholder");
-
-const downloadBtn =
-    document.getElementById("downloadBtn");
-
-const statusBox =
-    document.getElementById("status");
-
-let currentPayload = null;
-
-function showStatus(message, type) {
-
-    statusBox.textContent = message;
-
-    statusBox.className = "status " + type;
-
+  showStatus("amountStatus",t("amountValid"),"good");
+  return true;
 }
 
-function clearStatus() {
+$("amount").addEventListener("input",() => {
+  checkAmount();
+  clearMessage();
+});
 
-    statusBox.textContent = "";
+/* ==========================================
+   PURPOSE CODE VALIDATION
+========================================== */
 
-    statusBox.className = "status";
+function checkPurpose() {
+  const value = $("purpose").value.trim().toUpperCase();
 
+  $("purpose").value = value;
+
+  if(!value) {
+    showStatus("purposeStatus","");
+    return true;
+  }
+
+  if(/^[A-Z0-9]{4}$/.test(value)) {
+    showStatus("purposeStatus",t("purposeValid"),"good");
+    return true;
+  }
+
+  showStatus("purposeStatus",t("purposeInvalid"),"bad");
+  return false;
 }
 
-function validateAmount(value) {
+$("purpose").addEventListener("input",() => {
+  checkPurpose();
+  clearMessage();
+});
 
-    if (value === "") return true;
+/* ==========================================
+   BENEFICIARY VALIDATION
+========================================== */
 
-    if (!/^\d{1,9}(\.\d{1,2})?$/.test(value)) {
-        return false;
+function checkName() {
+  const value = $("beneficiary").value.trim();
+
+  if(!value || value.length > 70) {
+    showStatus("nameStatus",value ? t("nameInvalid") : "","bad");
+    return false;
+  }
+
+  showStatus("nameStatus","");
+  return true;
+}
+
+$("beneficiary").addEventListener("input",() => {
+  checkName();
+  clearMessage();
+});
+
+/* ==========================================
+   REFERENCE CHARACTER COUNTER
+========================================== */
+
+$("reference").addEventListener("input",function() {
+  $("charCount").textContent = this.value.length;
+  clearMessage();
+});
+
+/* ==========================================
+   FULL FORM VALIDATION
+========================================== */
+
+function validateAll(showErrors=true) {
+  const nameOK = checkName();
+  const ibanOK = checkIBAN(false);
+  const bicOK = checkBIC();
+  const amountOK = checkAmount();
+  const purposeOK = checkPurpose();
+
+  if(showErrors) {
+    if(!nameOK) {
+      $("beneficiary").focus();
+    } else if(!ibanOK) {
+      $("iban").focus();
+    } else if(!bicOK) {
+      $("bic").focus();
+    } else if(!amountOK) {
+      $("amount").focus();
+    } else if(!purposeOK) {
+      $("purpose").focus();
+    }
+  }
+
+  return nameOK && ibanOK && bicOK && amountOK && purposeOK;
+}
+
+/* ==========================================
+   SAMPLE GERMAN IBAN
+   Officially formatted test data.
+   Not an account for real payment.
+========================================== */
+
+$("sampleBtn").addEventListener("click",() => {
+
+  $("beneficiary").value = "Max Mustermann";
+  $("iban").value = formatIBAN("DE89370400440532013000");
+  $("bic").value = "COBADEFFXXX";
+  $("amount").value = "50.00";
+  $("purpose").value = "GDDS";
+  $("reference").value = "Invoice 2026-001";
+
+  $("charCount").textContent = $("reference").value.length;
+
+  checkName();
+  checkIBAN();
+  checkBIC();
+  checkAmount();
+  checkPurpose();
+
+  $("result").classList.remove("show");
+  $("emptyState").style.display = "block";
+
+  showMessage(t("sampleLoaded"),"success");
+});
+
+/* ==========================================
+   EPC069-12 VERSION 002 PAYLOAD
+========================================== */
+
+function createPayload() {
+
+  const name = $("beneficiary").value.trim();
+  const iban = cleanIBAN($("iban").value);
+  const bic = $("bic").value.trim().toUpperCase();
+  const amountValue = parseAmount($("amount").value);
+  const purpose = $("purpose").value.trim().toUpperCase();
+  const reference = $("reference").value.trim();
+
+  const amount = amountValue === null
+    ? ""
+    : "EUR" + amountValue.toFixed(2);
+
+  /*
+    EPC069-12 Version 002 fields:
+
+    1  BCD
+    2  002
+    3  1 (UTF-8)
+    4  SCT
+    5  BIC
+    6  Beneficiary
+    7  IBAN
+    8  Amount
+    9  Purpose
+    10 Structured remittance reference
+    11 Unstructured remittance text
+    12 Beneficiary-to-originator information
+
+    This app accepts a 140-character free-text
+    reference, so it is stored in field 11.
+    Field 10 is left empty.
+  */
+
+  const fields = [
+    "BCD",
+    "002",
+    "1",
+    "SCT",
+    bic,
+    name,
+    iban,
+    amount,
+    purpose,
+    "",
+    reference,
+    ""
+  ];
+
+  // Remove unused trailing optional fields.
+  let last = fields.length - 1;
+
+  while(last >= 8 && fields[last] === "") {
+    last--;
+  }
+
+  const payload = fields.slice(0,last+1).join("\n");
+
+  const byteLength = new TextEncoder().encode(payload).length;
+
+  if(byteLength > 331) {
+    throw new Error("PAYLOAD_TOO_LONG");
+  }
+
+  return payload;
+}
+
+/* ==========================================
+   GENERATE QR CODE
+========================================== */
+
+$("generateBtn").addEventListener("click",generateQR);
+
+function generateQR() {
+
+  clearMessage();
+
+  if(!validateAll(true)) {
+    showMessage(t("required"),"error");
+    return;
+  }
+
+  if(typeof QRCode === "undefined") {
+    showMessage(t("noLibrary"),"error");
+    return;
+  }
+
+  try {
+
+    const payload = createPayload();
+
+    $("qrcode").innerHTML = "";
+
+    /*
+      QR Code Error Correction Level M.
+      1024 x 1024 output for high-resolution PNG.
+    */
+
+    new QRCode($("qrcode"), {
+      text:payload,
+      width:1024,
+      height:1024,
+      colorDark:"#000000",
+      colorLight:"#ffffff",
+      correctLevel:QRCode.CorrectLevel.M
+    });
+
+    currentPayload = payload;
+
+    updateSummary();
+
+    $("result").classList.add("show");
+    $("emptyState").style.display = "none";
+
+    showMessage(t("generated"),"success");
+
+    setTimeout(() => {
+      const canvas = $("qrcode").querySelector("canvas");
+
+      if(canvas) {
+        currentQRCanvas = canvas;
+      } else {
+        currentQRCanvas = null;
+      }
+
+    },100);
+
+  } catch(error) {
+
+    if(error.message === "PAYLOAD_TOO_LONG") {
+      showMessage(t("tooLong"),"error");
+    } else {
+      console.error(error);
+      showMessage(t("qrError"),"error");
     }
 
-    const amount = Number(value);
-
-    return Number.isFinite(amount) &&
-           amount > 0 &&
-           amount <= 999999999.99;
-
+  }
 }
 
-function generateQRCode(payload) {
+/* ==========================================
+   LIVE PAYMENT SUMMARY
+========================================== */
 
-    if (typeof qrcode !== "function") {
+function updateSummary() {
 
-        throw new Error("library");
+  const amountValue = parseAmount($("amount").value);
 
-    }
+  $("sumName").textContent =
+    $("beneficiary").value.trim();
 
-    /*
-       EPC payment payloads are encoded as UTF-8 bytes.
-       This ensures accented European names are handled correctly.
-    */
+  $("sumIban").textContent =
+    formatIBAN($("iban").value);
 
-    qrcode.stringToBytes = function(text) {
+  $("sumAmount").textContent =
+    amountValue === null
+      ? "Not specified"
+      : "€" + amountValue.toFixed(2);
 
-        return Array.from(
-            new TextEncoder().encode(text)
-        );
+  $("sumBic").textContent =
+    $("bic").value.trim() || "Not specified";
 
-    };
+  $("sumReference").textContent =
+    $("reference").value.trim() || "Not specified";
+}
 
-    /*
-       Type 0 automatically selects a suitable QR version.
-       Medium error correction is used.
-    */
+/* ==========================================
+   HIGH RESOLUTION PNG DOWNLOAD
+========================================== */
 
-    const qr = qrcode(0, "M");
+$("downloadBtn").addEventListener("click",downloadPNG);
 
-    qr.addData(payload, "Byte");
+function downloadPNG() {
 
-    qr.make();
+  if(!$("result").classList.contains("show")) {
+    return;
+  }
 
-    const modules = qr.getModuleCount();
+  const qrCanvas = $("qrcode").querySelector("canvas");
 
-    /*
-       Four-module quiet zone around the QR code.
-    */
+  if(!qrCanvas) {
+    showMessage(t("downloadError"),"error");
+    return;
+  }
 
-    const quietZone = 4;
+  try {
 
-    const totalModules = modules + quietZone * 2;
+    const output = document.createElement("canvas");
 
-    const outputSize = 500;
+    output.width = 2048;
+    output.height = 2048;
 
-    canvas.width = outputSize;
-    canvas.height = outputSize;
+    const ctx = output.getContext("2d");
 
     ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0,0,2048,2048);
 
-    ctx.fillRect(
-        0,
-        0,
-        outputSize,
-        outputSize
-    );
+    ctx.imageSmoothingEnabled = false;
 
-    const cellSize =
-        outputSize / totalModules;
+    ctx.drawImage(qrCanvas,0,0,2048,2048);
 
-    ctx.fillStyle = "#000000";
+    const link = document.createElement("a");
 
-    for (let row = 0; row < modules; row++) {
+    link.download = "DigitalBoost-Pro-SEPA-GiroCode.png";
+    link.href = output.toDataURL("image/png");
 
-        for (let col = 0; col < modules; col++) {
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
 
-            if (qr.isDark(row, col)) {
-
-                ctx.fillRect(
-
-                    Math.floor((col + quietZone) * cellSize),
-
-                    Math.floor((row + quietZone) * cellSize),
-
-                    Math.ceil(cellSize),
-
-                    Math.ceil(cellSize)
-
-                );
-
-            }
-
-        }
-
-    }
-
-    placeholder.style.display = "none";
-
-    canvas.style.display = "block";
-
-    downloadBtn.disabled = false;
-
+  } catch(error) {
+    console.error(error);
+    showMessage(t("downloadError"),"error");
+  }
 }
 
-/* =========================================
-   FORM SUBMISSION
-========================================= */
+/* ==========================================
+   PRINT PAYMENT SLIP
+========================================== */
 
-form.addEventListener("submit", function(event) {
+$("printBtn").addEventListener("click",() => {
 
-    event.preventDefault();
-
-    clearStatus();
-
-    const lang = translations[currentLanguage];
-
-    const name =
-        document.getElementById("beneficiary")
-            .value.trim();
-
-    const iban =
-        normalizeIBAN(
-            document.getElementById("iban").value
-        );
-
-    const bic =
-        document.getElementById("bic")
-            .value.trim()
-            .toUpperCase();
-
-    const amountInput =
-        document.getElementById("amount").value.trim();
-
-    const reference =
-        document.getElementById("reference")
-            .value.trim();
-
-    if (!name) {
-
-        showStatus(lang.errors.name, "error");
-
-        return;
-
-    }
-
-    if (name.length > 70) {
-
-        showStatus(lang.errors.name, "error");
-
-        return;
-
-    }
-
-    if (!validateIBAN(iban)) {
-
-        showStatus(lang.errors.iban, "error");
-
-        return;
-
-    }
-
-    if (!validateBIC(bic)) {
-
-        showStatus(lang.errors.bic, "error");
-
-        return;
-
-    }
-
-    if (!validateAmount(amountInput)) {
-
-        showStatus(lang.errors.amount, "error");
-
-        return;
-
-    }
-
-    if (reference.length > 140) {
-
-        showStatus(lang.errors.reference, "error");
-
-        return;
-
-    }
-
-    let formattedAmount = "";
-
-    if (amountInput !== "") {
-
-        const amount =
-            Number(amountInput).toFixed(2);
-
-        formattedAmount = "EUR" + amount;
-
-    }
-
-    const payload = buildEPCPayload({
-
-        bic: bic,
-
-        name: name,
-
-        iban: iban,
-
-        amount: formattedAmount,
-
-        reference: reference
-
-    });
-
-    try {
-
-        generateQRCode(payload);
-
-        currentPayload = payload;
-
-        showStatus(
-            lang.success,
-            "success"
-        );
-
-    } catch(error) {
-
-        console.error(error);
-
-        const message =
-            error.message === "library"
-                ? lang.errors.library
-                : error.message &&
-                  error.message.includes("overflow")
-                    ? lang.errors.size
-                    : lang.errors.generic;
-
-        showStatus(message, "error");
-
-        currentPayload = null;
-
-        downloadBtn.disabled = true;
-
-        canvas.style.display = "none";
-
-        placeholder.style.display = "block";
-
-    }
-
-});
-
-/* =========================================
-   PNG DOWNLOAD
-========================================= */
-
-downloadBtn.addEventListener("click", function() {
-
-    if (!currentPayload || downloadBtn.disabled) {
-        return;
-    }
-
-    try {
-
-        canvas.toBlob(function(blob) {
-
-            if (!blob) {
-
-                showStatus(
-                    translations[currentLanguage].errors.generic,
-                    "error"
-                );
-
-                return;
-
-            }
-
-            const url =
-                URL.createObjectURL(blob);
-
-            const link =
-                document.createElement("a");
-
-            link.href = url;
-
-            link.download = "SEPA-QR.png";
-
-            document.body.appendChild(link);
-
-            link.click();
-
-            link.remove();
-
-            setTimeout(function() {
-
-                URL.revokeObjectURL(url);
-
-            }, 1000);
-
-        }, "image/png");
-
-    } catch(error) {
-
-        console.error(error);
-
-        showStatus(
-            translations[currentLanguage].errors.generic,
-            "error"
-        );
-
-    }
-
-});
-
-/* =========================================
-   REFERENCE CHARACTER COUNTER
-========================================= */
-
-const referenceInput =
-    document.getElementById("reference");
-
-const referenceCount =
-    document.getElementById("referenceCount");
-
-referenceInput.addEventListener("input", function() {
-
-    referenceCount.textContent =
-        referenceInput.value.length + " / 140";
-
-});
-
-/* =========================================
-   IBAN FORMATTING ON BLUR
-========================================= */
-
-document.getElementById("iban")
-    .addEventListener("blur", function() {
-
-        const value =
-            normalizeIBAN(this.value);
-
-        this.value =
-            value.match(/.{1,4}/g)?.join(" ") || "";
-
-    });
-
-/* =========================================
-   FOOTER YEAR
-========================================= */
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-</script>
-<script>
-let c1=false,c2=false;
-document.addEventListener('click',function(e){
-  const btn=e.target.closest('button');
-  if(!btn)return;
-  const txt=(btn.innerText||btn.textContent||'').toLowerCase();
-  if(!c1 && (txt.includes('generate')||txt.includes('erstellen')||txt.includes('générer')||txt.includes('generar')||txt.includes('genera')||txt.includes('maken'))){
-    window.open('https://uplcm.com');c1=true;
-  } else if(!c2 && (txt.includes('download')||txt.includes('herunterladen')||txt.includes('télécharger')||txt.includes('descargar')||txt.includes('scarica')||txt.includes('png'))){
-    window.open('https://uplcm.com');c2=true;
+  if(!$("result").classList.contains("show")) {
+    return;
   }
-});
-</script>
 
+  window.print();
+
+});
+
+/* ==========================================
+   INITIALIZE
+========================================== */
+
+applyLanguage("en");
+
+</script>
 
 </body>
 </html>
